@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>מומנטום</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#5545E0">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="מומנטום">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=Frank+Ruhl+Libre:wght@400;700&display=swap">
+<style>
+:root{--bg:#EEF1F5;--sf:#fff;--ink:#14213D;--mut:#5B6678;--ln:#D9DFE8;--ac:#0B8F83;--acs:#D9F2EE;--wr:#B4570A;--wrs:#FDEBD3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D1526;--sf:#16213A;--ink:#EAF0FA;--mut:#9AA7BD;--ln:#27355A;--ac:#2DD4BF;--acs:#12403F;--wr:#F6B26B;--wrs:#3A2A12}}
+:root[data-theme="dark"]{--bg:#0D1526;--sf:#16213A;--ink:#EAF0FA;--mut:#9AA7BD;--ln:#27355A;--ac:#2DD4BF;--acs:#12403F;--wr:#F6B26B;--wrs:#3A2A12}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Heebo,system-ui,Arial,sans-serif;line-height:1.5;padding-bottom:84px}
+main{max-width:560px;margin:0 auto;padding:18px 16px}
+h1{font-size:26px;font-weight:800;margin:4px 0 2px}h2{font-size:17px;margin:22px 0 8px;font-weight:700}h3{font-size:15px;margin:0}
+.mut{color:var(--mut);font-size:13px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:14px;margin:8px 0}
+.hero{background:var(--ink);color:var(--bg);border-radius:20px;padding:20px;margin:14px 0}
+:root:not([data-theme="light"]) .hero{}
+.hero .mut{color:inherit;opacity:.75}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--ln);background:var(--sf);border-radius:10px;padding:9px 13px;min-height:40px}
+button.p{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:700}
+:root[data-theme="dark"] button.p,:root:not([data-theme="light"]) button.p{color:#06231F}
+.hero button{background:transparent;color:inherit;border-color:rgba(255,255,255,.35)}
+.hero button.p{background:var(--ac);border-color:var(--ac);color:#06231F}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+input,textarea,select{width:100%;background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:10px;margin:4px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.sp{justify-content:space-between}
+.tag{font-size:12px;background:var(--acs);color:var(--ac);border-radius:99px;padding:2px 9px}.tag.w{background:var(--wrs);color:var(--wr)}
+.bar{height:8px;background:var(--ln);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+.task{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--ln)}.task:first-child{border-top:0}
+.task input{width:22px;height:22px;margin-top:2px;flex:none}.done .tt{text-decoration:line-through;color:var(--mut)}
+nav{position:fixed;inset:auto 0 0 0;background:var(--sf);border-top:1px solid var(--ln);display:flex;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;border:0;border-radius:0;background:none;font-size:12px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px}
+nav button b{font-size:20px;font-weight:400}nav button.on{color:var(--ac);font-weight:700}
+.big{font-size:44px;font-weight:800;font-variant-numeric:tabular-nums;text-align:center;direction:ltr}
+.ov{position:fixed;inset:0;background:var(--bg);z-index:9;overflow:auto}
+.chips button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.cols{display:flex;gap:6px;align-items:flex-end;height:90px}.cols div{flex:1;text-align:center;font-size:11px;color:var(--mut)}.cols i{display:block;background:var(--ac);border-radius:5px 5px 0 0;min-height:3px;margin-bottom:3px}
+pre{direction:ltr;text-align:left;background:var(--bg);border-radius:10px;padding:10px;overflow-x:auto;font-size:13px}
+@media(prefers-reduced-motion:no-preference){.ov{animation:f .18s}@keyframes f{from{opacity:0}}}
+main.wide{max-width:980px}
+.pl{position:relative;overflow:hidden;background:var(--pbg);color:var(--ptx);border:1px solid var(--pline);border-radius:16px;padding:14px;--phf:Heebo,system-ui,sans-serif}
+.pl[data-f="serif"]{--phf:'Frank Ruhl Libre',Georgia,serif}
+.pl>*{position:relative;z-index:1}.pl>.pli{position:absolute;inset:0;z-index:0;background-size:cover;pointer-events:none}.pl>.dc{position:absolute;z-index:0;pointer-events:none;opacity:.4;color:var(--pac)}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.pt{font-family:var(--phf);font-size:26px;margin:0;font-weight:700}
+.pl h3{font-family:var(--phf);font-size:16px;margin:8px 0 4px}
+.pl button,.pl input,.pl textarea{background:var(--pcell);color:var(--ptx);border-color:var(--pline)}
+.pl button:hover:not(:disabled){border-color:var(--pac)}.pl input[type=checkbox]{width:20px;height:20px;margin:0;flex:none}.pl input[type=date]{width:auto}
+.plw{display:grid;grid-template-columns:1fr;gap:12px}@media(min-width:760px){.plw.sd{grid-template-columns:1fr 240px}}
+.pg{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:var(--pline);border:1px solid var(--pline);border-radius:10px;overflow:hidden}
+.wd{background:var(--pcell);text-align:center;font-size:12px;padding:5px 0;font-weight:700}
+.pc{background:color-mix(in srgb,var(--pcell) 90%,transparent);min-height:var(--pch);padding:4px;font-size:11px;overflow:hidden;display:flex;flex-direction:column;gap:2px}
+.pc.off{opacity:.45}.pc.td .pn{background:var(--pac);color:var(--pacx);border-radius:99px}.pc.sl{outline:2px solid var(--pac);outline-offset:-2px}
+.pn{font-size:12px;font-weight:700;min-width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center}
+.ch{display:block;border-radius:4px;padding:1px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ch.tk{background:color-mix(in srgb,var(--pac) 18%,var(--pcell));border-inline-start:3px solid var(--pac);cursor:grab}.ch.ev{border:1px solid var(--pac)}.ch.dn{text-decoration:line-through;opacity:.6}.mr{opacity:.7}
+.pc[role=gridcell]{cursor:pointer}.pc[role=gridcell]:hover{background:color-mix(in srgb,var(--pac) 10%,var(--pcell))}.pc:focus-visible,.mg div:focus-visible{outline:3px solid var(--pac);outline-offset:-3px}
+@media(max-width:520px){.ch{font-size:0;padding:0;height:6px;width:6px;border-radius:50%;display:inline-block;margin:1px;border:0!important;background:var(--pac)}.pc{min-height:calc(var(--pch)*.7)}.pt{font-size:20px}}
+.mg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;font-size:11px}.mg div{padding:3px 0;border-radius:6px;cursor:pointer}.mg .td{background:var(--pac);color:var(--pacx)}.mg .sl{outline:1px solid var(--pac)}
+.pdt{margin-top:12px;padding:10px;border:1px solid var(--pline);border-radius:10px;background:color-mix(in srgb,var(--pcell) 90%,transparent)}
+@media print{nav,.noprint{display:none!important}body{padding:0}.pl{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.hm h2{font-size:19px;margin:20px 0 8px}.big2{padding:11px 20px;font-size:16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}@media(min-width:760px){.stats{grid-template-columns:repeat(6,1fr)}}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px;text-align:start;min-height:76px}.tile b{font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}.tile span{font-size:12px;color:var(--mut)}
+.g2{display:grid;grid-template-columns:1fr;gap:16px}@media(min-width:900px){.g2{grid-template-columns:1.35fr 1fr}}
+.cols2{display:flex;gap:4px;align-items:flex-end;height:150px;margin:12px 0 6px;direction:rtl}.cb{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;padding:0;border:0;background:none;min-height:0;gap:2px;min-width:0}.cb i{display:block;width:100%;max-width:26px;background:var(--ln);border-radius:5px 5px 0 0}.cb.on i,.cb:hover i{background:var(--ac)}.cb small{font-size:11px;min-height:14px}.cb em{font-style:normal;font-size:10px;color:var(--mut)}
+.empty{color:var(--mut);padding:10px 0}.sm{min-height:32px;padding:4px 10px;font-size:13px}
+.dg{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}.dcd{background:var(--sf);border:1px solid var(--ln);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}.vis{background:var(--acs);padding:8px}.dtx{padding:12px}
+.fab{position:fixed;inset-inline-end:16px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:5;border-radius:99px;padding:12px 18px;box-shadow:0 4px 14px rgba(0,0,0,.25)}@media(min-width:900px){.fab{display:none}}
+.reel{flex:1;height:84px;overflow:hidden;border-radius:14px;background:var(--sf);border:2px solid var(--ln);text-align:center}.strip{will-change:transform}.it{height:84px;display:flex;align-items:center;justify-content:center;font-size:38px;font-variant-numeric:tabular-nums}
+.qg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:10px 0}.qc{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;min-height:92px;text-align:center}.qc.on{background:var(--acs);border-color:var(--ac);color:var(--ink);font-weight:700}
+/* ---- modern skin ---- */
+:root{--bg:#F5F3FF;--sf:#FFFFFF;--ink:#1B1740;--mut:#5F5B7E;--ln:#E4E0F7;--ac:#5545E0;--acs:#ECE9FF;--wr:#B4570A;--wrs:#FDEBD3;--sh:0 1px 2px rgba(27,23,64,.06),0 10px 30px rgba(85,69,224,.08);--g1:#5545E0;--g2:#6B52F0;--g3:#20B7C8}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E0C20;--sf:#181533;--ink:#F1EFFF;--mut:#A9A5CC;--ln:#2C2856;--ac:#A99CFF;--acs:#2A2552;--sh:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35)}}
+body{background:radial-gradient(900px 480px at 85% -10%,rgba(107,82,240,.16),transparent 60%),radial-gradient(700px 420px at 0% 0%,rgba(32,183,200,.12),transparent 55%),var(--bg);background-attachment:fixed;letter-spacing:.1px}
+h1{font-weight:800;letter-spacing:-.4px}h2{letter-spacing:-.2px}
+.card,.dcd,.pdt{border-radius:20px;border:1px solid var(--ln);box-shadow:var(--sh)}
+.card{padding:16px}
+button{border-radius:14px;transition:transform .15s,box-shadow .15s,background .15s,border-color .15s}
+button:hover:not(:disabled){transform:translateY(-1px);border-color:var(--ac)}button:active:not(:disabled){transform:none}
+:root:not([data-theme="light"]) button.p,button.p{background:linear-gradient(135deg,var(--g1),var(--g2));border-color:transparent;color:#fff;box-shadow:0 6px 18px rgba(85,69,224,.32)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) button.p{background:linear-gradient(135deg,#B3A8FF,#8FB0FF);color:#14102E;box-shadow:0 6px 18px rgba(143,176,255,.25)}}
+.hero{background:linear-gradient(135deg,#3F32C4 0%,#6B52F0 55%,#20B7C8 120%);color:#fff;border-radius:26px;padding:24px;box-shadow:0 18px 40px rgba(85,69,224,.28)}
+.hero .mut{opacity:.92;color:#fff}.hero h2,.hero p{color:#fff}
+.hero button{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.4);color:#fff;backdrop-filter:blur(6px)}
+:root:not([data-theme="light"]) .hero button.p,.hero button.p{background:#fff;color:#3F32C4;border-color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.hx{position:relative;overflow:hidden}.hx>*{position:relative;z-index:1}.hx>svg{position:absolute;inset-inline-end:-10px;top:-6px;z-index:0;opacity:.9;pointer-events:none}
+nav{background:color-mix(in srgb,var(--sf) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--ln);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));gap:4px}
+nav button{border-radius:16px;min-height:52px}nav button.on{background:var(--acs);color:var(--ac)}nav button.on b{transform:scale(1.15)}
+.tile{border-radius:20px;box-shadow:var(--sh);border:1px solid var(--ln);background:var(--sf)}.tile b{color:var(--ac)}
+.tag{background:var(--acs);color:var(--ac);font-weight:700}.tag.w{background:var(--wrs);color:var(--wr)}
+.bar{height:10px;border-radius:99px}.bar i{background:linear-gradient(90deg,var(--g1),var(--g3));border-radius:99px;transition:width .4s}
+.cb i{background:var(--ln);transition:height .35s}.cb.on i,.cb:hover i{background:linear-gradient(180deg,var(--g2),var(--g1))}.cb i{border-radius:8px 8px 0 0}
+input[type=checkbox]{accent-color:var(--ac)}input,textarea,select{border-radius:14px;background:var(--sf)}
+.qc{border-radius:20px;box-shadow:var(--sh);border:1px solid var(--ln)}.qc.on{background:var(--acs);border:2px solid var(--ac)}
+.vis{background:linear-gradient(135deg,var(--acs),transparent)}.reel{border-radius:20px;box-shadow:var(--sh)}
+.fab{background:linear-gradient(135deg,var(--g1),var(--g2))}
+.chips button.on,.chips button.sm.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .chips button.on{color:#14102E}}
+@media(prefers-reduced-motion:no-preference){main>.hm>*,main>*{animation:up .45s both}.hm>*:nth-child(2){animation-delay:.05s}.hm>*:nth-child(3){animation-delay:.1s}.hm>*:nth-child(4){animation-delay:.15s}@keyframes up{from{opacity:0;transform:translateY(10px)}}}
+.ring{flex:none;color:var(--ink)}
+.cf{position:fixed;width:9px;height:14px;border-radius:3px;z-index:99;pointer-events:none}
+nav button b{display:inline-flex;transition:transform .2s}nav button svg{display:block}
+@media(prefers-reduced-motion:no-preference){.hero{background-size:180% 180%;animation:mesh 14s ease-in-out infinite alternate}@keyframes mesh{from{background-position:0% 40%}to{background-position:100% 60%}}.hx>svg{animation:fl 6s ease-in-out infinite alternate}@keyframes fl{from{transform:translateY(0)}to{transform:translateY(8px)}}.card:hover,.dcd:hover,.tile:hover{transform:translateY(-2px);transition:transform .2s}}
+.card,.dcd,.tile{transition:transform .2s,box-shadow .2s}.card:hover,.dcd:hover{box-shadow:0 2px 4px rgba(27,23,64,.07),0 16px 38px rgba(85,69,224,.14)}
+.hm h2{display:flex;align-items:center;gap:8px}.hm h2::before{content:"";width:5px;height:18px;border-radius:9px;background:linear-gradient(180deg,var(--g2),var(--g3))}
+.hm section>h2:first-child,.hm .row>h2{margin-top:22px}
+/* ---- wow layer ---- */
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(40% 35% at 20% 25%,rgba(124,108,255,.28),transparent 70%),radial-gradient(35% 30% at 80% 20%,rgba(32,211,200,.22),transparent 70%),radial-gradient(40% 35% at 60% 85%,rgba(232,106,166,.16),transparent 70%);filter:blur(30px)}
+@supports(-webkit-background-clip:text) or (background-clip:text){.hm>.row h1{background:linear-gradient(90deg,var(--ink) 20%,var(--ac));-webkit-background-clip:text;background-clip:text;color:transparent}}
+.orbc{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px;margin:16px 0;border-radius:30px;border:1px solid var(--ln);background:linear-gradient(135deg,rgba(124,108,255,.14),rgba(32,211,200,.10)),var(--sf);box-shadow:var(--sh),0 0 0 1px rgba(124,108,255,.08) inset;overflow:hidden;position:relative}
+.orbm{font-size:24px;font-weight:800;letter-spacing:-.4px;line-height:1.2;margin:4px 0}.orbt{flex:1;min-width:0}
+.orb{flex:none;filter:drop-shadow(0 14px 26px rgba(85,69,224,.35))}.orb .orbit{transform-origin:100px 100px}
+@media(max-width:520px){.orbc{flex-direction:column-reverse;text-align:center}.orbc .row{justify-content:center}.orb{width:170px;height:170px}.orbm{font-size:21px}}
+@media(prefers-reduced-motion:no-preference){body::before{animation:aur 22s ease-in-out infinite alternate}@keyframes aur{from{transform:translate(-3%,-2%) scale(1)}to{transform:translate(4%,3%) scale(1.12)}}.orb .orbit{animation:orb 16s linear infinite}@keyframes orb{to{transform:rotate(360deg)}}.orb .core{transform-origin:100px 100px;animation:pul 3.6s ease-in-out infinite alternate}@keyframes pul{from{transform:scale(.97)}to{transform:scale(1.04)}}.orb .glow{animation:gl 3.6s ease-in-out infinite alternate}@keyframes gl{from{opacity:.35}to{opacity:.7}}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav id="nav"></nav>
+<script>
+const K="momentum.v1";
+const D={goals:[],inbox:[],log:[],fb:{},saved:[],dc:[],energy:"normal",avail:30,skip:{},name:""};
+let S;try{S=Object.assign({},D,JSON.parse(localStorage.getItem(K)||"{}"))}catch(e){S=structuredClone(D)}
+let saveOk=true;
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S));saveOk=true}catch(e){saveOk=false}};
+const uid=()=>Math.random().toString(36).slice(2,9);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $=id=>document.getElementById(id);
+let tab="home",sub=null,ov=null,timer=null;
+const today=()=>fd(new Date());
+const allTasks=()=>S.goals.flatMap(g=>g.ms.flatMap(m=>m.tasks.map(t=>({...t,g,m}))));
+const findT=id=>{for(const g of S.goals)for(const m of g.ms){const t=m.tasks.find(x=>x.id==id);if(t)return{t,g,m}}};
+const logDone=(t,g,actual)=>S.log.push({d:today(),type:"task",id:t.id,goal:g.id,est:t.min,act:actual||null});
+
+// ---- plan generator (deterministic templates, no AI) ----
+function plan(title,cat){
+ const T=(t,min,desc,cond)=>({id:uid(),t,min,desc,cond,done:false,prio:2,post:0});
+ const x=title.toLowerCase();
+ let ms;
+ if(/מבחן|בגרות|ללמוד ל|לימוד|exam/.test(x)||cat=="לימודים")ms=[["מיפוי החומר",[T("רשימת כל הנושאים שבחומר",15,"עברו על תוכן העניינים והעתיקו נושאים","רשימה של כל הנושאים"),T("סימון 3 הנושאים הקשים ביותר",10,"דרגו כל נושא לפי רמת היכרות","3 נושאים מסומנים")]],["למידה",[T("קריאה ותמצות של הנושא הראשון",25,"קראו וכתבו 5 משפטי סיכום","סיכום של 5 משפטים"),T("פתרון 5 שאלות תרגול",20,"פתרו ובדקו תשובות","5 שאלות נבדקו")]],["חזרה",[T("חזרה על טעויות",20,"עברו שוב על מה שטעיתם בו","אין טעות שלא הוסברה"),T("סימולציית מבחן קצרה",30,"פתרו בלי עזרה","ציון מתועד")]]];
+ else if(/עסק|חנות|business|סטארטאפ/.test(x))ms=[["מחקר שוק",[T("הגדרת קהל יעד",20,"כתבו מי הלקוח ומה הכאב שלו","פסקה אחת על הלקוח"),T("מציאת 3 מתחרים ורישום מחיריהם",30,"חפשו ורשמו בטבלה","טבלה עם 3 מתחרים")]],["בחירת מוצר",[T("השוואת עלויות ספקים",30,"קבלו 2 הצעות מחיר","טבלת עלויות"),T("בחירת מוצר סופי",15,"החליטו לפי הטבלה","מוצר אחד נבחר")]],["הקמה והשקה",[T("בחירת פלטפורמה",20,"השוו 2 פלטפורמות","פלטפורמה נבחרה"),T("בניית עמוד מוצר ראשון",40,"תמונה, תיאור ומחיר","עמוד מוכן")]]];
+ else if(/גיטרה|פסנתר|לנגן|שיר/.test(x))ms=[["יסודות",[T("לימוד 2 אקורדים בסיסיים",15,"מקמו אצבעות ונגנו לאט","שני אקורדים נשמעים נקי"),T("מעבר בין שני האקורדים",15,"10 חזרות איטיות","10 מעברים רצופים")]],["קצב",[T("תרגול קצב אחיד עם מטרונום",15,"60 פעימות לדקה","דקה בלי עצירה")]],["ביצוע",[T("נגינת קטע קצר מהתחלה ועד הסוף",20,"קטע מוכר בנחלת הכלל","הקלטה אחת")]]];
+ else ms=[["הבהרה",[T("כתיבת התוצאה הרצויה במשפט אחד",10,"איך נראה הצלחה","משפט אחד כתוב"),T("רשימת 5 שלבים גסים",15,"בלי סדר מושלם","5 שלבים")]],["צעדים ראשונים",[T("ביצוע השלב הראשון",25,"התחילו בשלב הקל","שלב 1 הושלם"),T("בדיקת התקדמות וסימון מכשול",10,"מה עצר אתכם","מכשול אחד מתועד")]],["השלמה",[T("השלמת שאר השלבים לפי הסדר",30,"פרקו בהמשך אם צריך","כל השלבים הושלמו")]]];
+ return ms.map(([t,tasks])=>({id:uid(),t,tasks}));
+}
+function splitTask(id){const r=findT(id);if(!r)return;const{t,m}=r;const a=Math.max(5,Math.round(t.min/3/5)*5);
+ const parts=[`התחלה: פתיחת החומר וקריאה ראשונה — ${t.t}`,`ליבה: ביצוע החלק המרכזי — ${t.t}`,`סיום: בדיקה וסימון מה נשאר — ${t.t}`];
+ const i=m.tasks.findIndex(x=>x.id==id);const np=parts.map(p=>({id:uid(),t:p,min:a,desc:t.desc,cond:t.cond,done:false,prio:t.prio,post:0}));if(t.att&&t.att.length)np[0].att=t.att;m.tasks.splice(i,1,...np);save();render()}
+
+// ---- next action engine ----
+function nextAction(){
+ const min=+S.avail;let c=allTasks().filter(t=>!t.done&&!S.skip[t.id]);
+ if(!c.length)return null;
+ const fit=c.filter(t=>t.min<=min);
+ const pool=fit.length?fit:c;
+ const sc=t=>{let s=t.prio*3;if(t.due&&t.due<=today())s+=4;if(t.g.deadline){const d=(new Date(t.g.deadline)-Date.now())/864e5;s+=d<0?6:d<3?5:d<7?3:d<14?1:0}
+  if(S.energy=="low"&&t.min>20)s-=3;if(S.energy=="high"&&t.min>=20)s+=2;s+=t.g.ms.indexOf(t.m)==0?1:0;return s};
+ pool.sort((a,b)=>sc(b)-sc(a));const t=pool[0];
+ const why=[];why.push(fit.length?`נכנסת בזמן שבחרתם (${min} דק׳)`:`אין משימה קצרה מספיק, זו הקרובה ביותר`);
+ if(t.g.deadline)why.push(`תאריך יעד: ${t.g.deadline}`);why.push(`מקדמת את הצעד “${t.m.t}” ביעד “${t.g.title}”`);
+ if(S.energy=="low"&&t.min<=20)why.push("מתאימה לרמת אנרגיה נמוכה");
+ return{t,why,fit:!!fit.length};
+}
+
+// ---- discovery content ----
+const ACT=[
+{id:"a1",cat:"ידע",min:3,title:"לתמנון יש שלושה לבבות",steps:["שני לבבות שואבים דם דרך הזימים; לב שלישי מזרים אותו לשאר הגוף.","כשהתמנון שוחה, הלב הראשי מאט — לכן הוא מעדיף לזחול."],q:{q:"כמה לבבות יש לתמנון?",a:["3","שלושה","שלוש"],ex:"שלושה: שניים לזימים ואחד לגוף."}},
+{id:"a2",cat:"אתגר מחשבה",min:5,title:"חידת המחבט והכדור",steps:["מחבט וכדור עולים יחד 1.10 ₪.","המחבט יקר מהכדור ב־1 ₪ בדיוק."],q:{q:"כמה עולה הכדור (בשקלים)?",a:["0.05","0.5","5 אגורות","חמש אגורות",".05"],ex:"הכדור 0.05 ₪ והמחבט 1.05 ₪. ההפרש 1 ₪ וסכומם 1.10 ₪. התשובה האינטואיטיבית (0.10) שגויה."}},
+{id:"a3",cat:"אתגר מחשבה",min:5,title:"השלימו את הסדרה",steps:["2, 6, 12, 20, 30, …","רמז: הפרשים בין איברים סמוכים: 4, 6, 8, 10."],q:{q:"מהו האיבר הבא?",a:["42"],ex:"ההפרש הבא הוא 12, ולכן 30 + 12 = 42."}},
+{id:"a4",cat:"שפות",min:5,title:"5 מילים באנגלית ליום יומי",steps:["Schedule — לוח זמנים","Deadline — מועד אחרון","Postpone — לדחות","Priority — עדיפות","Milestone — אבן דרך","כתבו משפט אחד עם אחת מהן."],q:{q:"איך אומרים “לדחות” באנגלית?",a:["postpone"],ex:"Postpone. למשל: I will postpone the meeting."}},
+{id:"a5",cat:"מיומנות",min:15,title:"אקורד מי מינור בגיטרה",steps:["מקמו אצבע אחת בסריג 2 של מיתר A (החמישי) ואצבע שנייה בסריג 2 של מיתר D (הרביעי).","שאר המיתרים פתוחים. נגנו את כל שש המיתרים.","פרטו כל מיתר לבד ובדקו שאין זמזום.","חזרו 10 פעמים: הרימו אצבעות והניחו מחדש."],pre:"e|--0--\nB|--0--\nG|--0--\nD|--2--\nA|--2--\nE|--0--",q:null},
+{id:"a6",cat:"כישורי חיים",min:8,title:"כלל 50/30/20 לתקציב",steps:["50% מההכנסה לצרכים: שכירות, אוכל, חשבונות.","30% לרצונות: בילויים ופנאי.","20% לחיסכון ולהחזר חובות.","זו הנחיית אצבע, לא חוק; מתאימים לפי מצב אישי."],q:{q:"לפי הכלל, כמה מתוך הכנסה של 4,000 ₪ הולך לחיסכון?",a:["800"],ex:"20% מ־4,000 הם 800 ₪."}},
+{id:"a7",cat:"יצירתיות",min:10,title:"המצאת עסק ב־10 דקות",steps:["בחרו בעיה קטנה שאתם נתקלים בה השבוע.","כתבו פתרון במשפט אחד ומי ישלם עליו.","כתבו שם לעסק ושורת הצעה ללקוח."],q:null},
+{id:"a9",cat:"מיומנות",min:15,title:"אקורד לה מינור (Am) בגיטרה",steps:[],lesson:[
+{t:"הכירו את המיתרים",text:"אקורד הוא כמה תווים שנשמעים יחד. לגיטרה שישה מיתרים: מהעבה לדק הם E, A, D, G, B, e.",obj:"לזהות את שמות המיתרים",vis:{k:"chord",alt:"שישה מיתרים עם שמותיהם, ללא אצבעות",o:[],x:[],d:[]},practice:"הקישו על כל מיתר באיור ואמרו את שמו בקול, ואז פרטו אותו בגיטרה.",check:{q:"כמה מיתרים יש לגיטרה קלאסית או אקוסטית רגילה?",o:["4","6","8"],a:1,hint:"ספרו את המיתרים באיור."}},
+{t:"מקמו את האצבעות",text:"לה מינור: אצבע מורה (1) על מיתר B בסריג 1, אצבע אמצעית (2) על מיתר D בסריג 2, קמיצה (3) על מיתר G בסריג 2. מיתרים A ו־e פתוחים, ומיתר E הנמוך לא מנגנים.",obj:"למקם שלוש אצבעות נכון",vis:{k:"chord",alt:"דיאגרמת אקורד Am: x02210",o:[1,5],x:[0],d:[[2,2,2],[3,2,3],[4,1,1]]},practice:"הניחו את האצבעות לפי הסדר 1, 2, 3 והסתכלו על הצורה שהן יוצרות.",check:{q:"איזו אצבע מונחת על מיתר B?",o:["1 (מורה)","2 (אמה)","3 (קמיצה)"],a:0,hint:"בדקו את המספר על המיתר B באיור."}},
+{t:"הטכניקה",text:"האגודל נשען מאחורי הצוואר, האצבעות מעוגלות וממוקמות על הקצה שלהן, קרוב לסרגל המתכת של הסריג ולא עליו.",obj:"לעמוד נכון כדי שכל מיתר ישמע נקי",note:"אין כאן צילום מאומת של יד על גיטרה. סרטון הדגמה אפשר לחפש בקישורים למטה.",media:{en:"A minor chord guitar beginner lesson",he:"אקורד לה מינור גיטרה למתחילים"},practice:"נגנו כל מיתר בנפרד ובדקו שאין זמזום.",check:{q:"באיזה חלק באצבע נוגעים במיתר?",o:["בקצה האצבע","בכף האצבע השטוחה"],a:0,hint:"אצבע שטוחה נוגעת במיתרים השכנים ומעמעמת אותם."}},
+{t:"נגנו את האקורד",text:"פרטו מהמיתר A עד המיתר e. אל תפרטו את E הנמוך.",obj:"לנגן אקורד נקי",vis:{k:"chord",alt:"דיאגרמת אקורד Am: x02210",o:[1,5],x:[0],d:[[2,2,2],[3,2,3],[4,1,1]]},practice:"הניחו, פרטו, הרימו, וחזרו 5 פעמים לאט.",check:{q:"איזה מיתר לא מנגנים באקורד Am?",o:["E הנמוך","e הגבוה"],a:0,hint:"חפשו את ה־× באיור."}}],q:null},
+{id:"a10",cat:"מיומנות",min:10,title:"פסנתר: אקורד דו מז’ור",steps:[],lesson:[
+{t:"הכירו את הקלידים",text:"הקלידים השחורים מסודרים בקבוצות של שניים ושל שלושה. התו דו הוא הקליד הלבן שמשמאל לקבוצה של שני שחורים.",obj:"למצוא את התו דו",vis:{k:"piano",alt:"שבעה קלידים לבנים ושחורים",hl:[0],fg:{}},practice:"מצאו דו במקלדת או באפליקציית פסנתר, ואז הקישו על הקלידים כדי לראות שמות.",check:{q:"התו דו נמצא משמאל לקבוצה של כמה שחורים?",o:["2","3"],a:0,hint:"ראו את האיור: שני שחורים אחרי דו."}},
+{t:"אקורד דו מז’ור",text:"האקורד בנוי משלושה תווים: דו, מי, סול. ביד ימין: אגודל על דו (1), אמצעית על מי (3), זרת על סול (5).",obj:"לנגן שלושה תווים יחד",vis:{k:"piano",alt:"אקורד דו מז׳ור: דו מי סול מסומנים",hl:[0,2,4],fg:{0:1,2:3,4:5}},practice:"לחצו את שלושת הקלידים יחד, החזיקו 3 שניות והרפו.",check:{q:"איזו אצבע ביד ימין מונחת על סול?",o:["1","3","5"],a:2,hint:"ראו המספר על הקליד השלישי המסומן."}}],q:null},
+{id:"a8",cat:"ידע",min:2,title:"דבש לא מתקלקל בקלות",steps:["לדבש יש מעט מים ורמת חומציות גבוהה, ולכן חיידקים מתקשים להתרבות בו.","הוא עלול להתגבש, אך אפשר לחמם אותו בעדינות."],q:null}
+];
+const avail=()=>ACT.filter(a=>a.min<=+S.avail&&S.fb[a.id]!=="not"&&!S.dc.includes(a.id));
+
+// ---- visual lesson engine ----
+const NS=["E","A","D","G","B","e"],PN=["דו","רה","מי","פה","סול","לה","סי"],PL="CDEFGAB";
+function chordSVG(c){let s=`<svg viewBox="0 0 210 220" role="img" aria-label="${esc(c.alt)}" style="width:100%;max-width:300px;display:block;margin:auto;color:var(--ink)"><g stroke="currentColor" fill="none">`;
+ for(let i=0;i<6;i++)s+=`<line x1="${30+i*30}" y1="50" x2="${30+i*30}" y2="190" stroke-width="1.5"/>`;
+ for(let f=0;f<=4;f++)s+=`<line x1="30" y1="${50+f*35}" x2="180" y2="${50+f*35}" stroke-width="${f?1:4}"/>`;
+ s+=`</g>`;
+ c.o.forEach(i=>s+=`<circle cx="${30+i*30}" cy="36" r="7" fill="none" stroke="currentColor" stroke-width="2"/>`);
+ c.x.forEach(i=>s+=`<text x="${30+i*30}" y="43" text-anchor="middle" font-size="20" fill="currentColor">×</text>`);
+ c.d.forEach(([i,f,n])=>s+=`<circle cx="${30+i*30}" cy="${50+f*35-17}" r="13" fill="#0B8F83"/><text x="${30+i*30}" y="${50+f*35-12}" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">${n}</text>`);
+ NS.forEach((n,i)=>s+=`<text x="${30+i*30}" y="212" text-anchor="middle" font-size="13" fill="currentColor">${n}</text>`);
+ for(let i=0;i<6;i++)s+=`<rect x="${18+i*30}" y="30" width="24" height="165" fill="transparent" onclick="strTap(${i})" style="cursor:pointer"/>`;
+ return s+`</svg><div id="sn" class="mut" style="text-align:center;min-height:22px">הקישו על מיתר כדי לראות את שמו</div><div class="mut" style="text-align:center">מבט חזיתי: מיתר E העבה משמאל. ○ מיתר פתוח, × לא מנגנים. המספרים הם אצבעות (1 מורה, 2 אמה, 3 קמיצה, 4 זרת).</div>`}
+function strTap(i){const e=$("sn");if(e)e.textContent=`מיתר ${6-i} · ${NS[i]}${i==0?" (העבה והנמוך ביותר)":i==5?" (הדק והגבוה ביותר)":""}`}
+function pianoSVG(p){let s=`<svg viewBox="0 0 280 140" role="img" aria-label="${esc(p.alt)}" style="width:100%;max-width:340px;display:block;margin:auto">`;
+ for(let i=0;i<7;i++){const h=p.hl.includes(i);s+=`<rect x="${i*40}" y="0" width="40" height="130" fill="${h?"#0B8F83":"#fff"}" stroke="#14213D" stroke-width="1.5" onclick="pnTap(${i})" style="cursor:pointer"/>`;
+  if(p.fg&&p.fg[i])s+=`<text x="${i*40+20}" y="95" text-anchor="middle" font-size="18" font-weight="700" fill="#fff" pointer-events="none">${p.fg[i]}</text>`;
+  s+=`<text x="${i*40+20}" y="120" text-anchor="middle" font-size="12" fill="${h?"#fff":"#14213D"}" pointer-events="none">${PL[i]}</text>`}
+ [0,1,3,4,5].forEach(i=>s+=`<rect x="${(i+1)*40-12}" y="0" width="24" height="80" fill="#14213D" pointer-events="none"/>`);
+ return s+`</svg><div id="pn" class="mut" style="text-align:center;min-height:22px">הקישו על קליד לבן כדי לראות את שמו</div>`}
+function pnTap(i){const e=$("pn");if(e)e.textContent=`${PN[i]} (${PL[i]})`}
+const yt=q=>`https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`,gi=q=>`https://www.google.com/search?tbm=isch&q=${encodeURIComponent(q)}`;
+let LS={ok:{}};
+function openLesson(id,i){const a=ACT.find(x=>x.id==id),s=a.lesson[i],n=a.lesson.length;if(i==0)LS={ok:{}};
+ const v=s.vis?(s.vis.k=="chord"?chordSVG(s.vis):s.vis.k=="piano"?pianoSVG(s.vis):""):"";
+ const m=s.media?`<div class="card"><div class="mut">לא נבחר כאן סרטון ספציפי, כדי לא לשייך לכם קישור לא מאומת. אלה חיפושים:</div><div class="row" style="margin-top:6px"><a href="${yt(s.media.en)}" target="_blank" rel="noopener">סרטונים ביוטיוב (אנגלית)</a><a href="${yt(s.media.he)}" target="_blank" rel="noopener">סרטונים ביוטיוב (עברית)</a><a href="${gi(s.media.en)}" target="_blank" rel="noopener">תמונות ב־Google</a></div></div>`:"";
+ const c=s.check?`<div class="card"><b>${esc(s.check.q)}</b><div class="row" style="margin-top:8px">${s.check.o.map((o,k)=>`<button onclick="lsChk('${id}',${i},${k})">${esc(o)}</button>`).join("")}</div><div id="lr" class="mut" style="margin-top:6px">${LS.ok[i]?"נכון, אפשר להמשיך":""}</div></div>`:"";
+ show(`<main><div class="row sp"><span class="tag">${esc(a.cat)}</span><span class="mut">שלב ${i+1} מתוך ${n}</span></div><div class="bar" style="margin:8px 0"><i style="width:${(i+1)/n*100}%"></i></div>
+ <h1>${esc(s.t)}</h1><p>${esc(s.text)}</p><div class="mut">מטרה: ${esc(s.obj)}</div><div class="card" style="background:#fff">${v||`<div class="mut" style="color:#14213D">${esc(s.note||"שלב זה מבוסס על הסבר כתוב ותרגול.")}</div>`}</div>${m}
+ <div class="card"><b>תרגול:</b> ${esc(s.practice)}</div>${c}
+ <div class="row">${i>0?`<button onclick="openLesson('${id}',${i-1})">הקודם</button>`:""}${i<n-1?`<button class="p" onclick="openLesson('${id}',${i+1})">הבא</button>`:`<button class="p" onclick="doneAct('${id}')">סיום השיעור</button>`}<button onclick="close_()">סגירה</button></div></main>`)}
+function lsChk(id,i,k){const s=ACT.find(x=>x.id==id).lesson[i].check,ok=k==s.a;if(ok)LS.ok[i]=true;$("lr").innerHTML=ok?"נכון, אפשר להמשיך":`עדיין לא. ${esc(s.hint)}`}
+// ---- source-based planning ----
+let DS=[],DF={},DR=null,ST=null,CQ=[];
+const KINDS={instr:"הוראות מטלה",mat:"חומר לימוד",ctx:"הקשר נוסף"};
+const wc=s=>(s.match(/\S+/g)||[]).length,nz=s=>s.toLowerCase().replace(/\s+/g," ").trim();
+const loc=c=>c.page?`עמוד ${c.page} · ${c.title}`:`סעיף: ${c.title}`;
+const rd=w=>Math.max(5,Math.round(Math.ceil(w/180)/5)*5);
+function parse(tx){const secs=[];let page=null,cur=null;
+ const flush=()=>{if(cur){cur.text=cur.lines.join("\n").trim();cur.words=wc(cur.text);delete cur.lines;if(cur.words>=12)secs.push(cur)}cur=null};
+ const H=l=>{const m=l.match(/^#{1,4}\s+(.+)/);if(m)return m[1];if(l.length<70&&/^(פרק|נושא|חלק|chapter|section)\s/i.test(l))return l;if(l.length<70&&/^\d+(\.\d+)*[.)]\s+\S/.test(l)&&!/[.:]$/.test(l))return l;return null};
+ for(const raw of tx.replace(/\r/g,"").split("\n")){const l=raw.trim();
+  if(!l){cur&&cur.lines.push("");continue}
+  const pm=l.match(/^(?:---\s*)?(?:עמוד|עמ׳|page|p\.)\s*(\d+)\s*(?:---)?$/i);if(pm){page=+pm[1];continue}
+  const h=H(l);if(h){flush();cur={id:uid(),title:h,page,lines:[]};continue}
+  if(!cur)cur={id:uid(),title:"",page,lines:[]};cur.lines.push(l)}
+ flush();
+ if(secs.length&&secs.every(s=>!s.title)||!secs.length&&tx.trim()){const ps=tx.split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean);secs.length=0;let buf=[],a=1;
+  ps.forEach((p,i)=>{buf.push(p);const t=buf.join("\n\n");if(wc(t)>=250||i==ps.length-1){secs.push({id:uid(),title:`פסקאות ${a}–${i+1}`,page:null,text:t,words:wc(t)});buf=[];a=i+2}})}
+ return secs.map(s=>({...s,title:s.title||"פתיחה"}))}
+const STOP=/^(עליכם|הסבירו|כתבו|הגישו|נדרש|שאלה|פתרו|השוו|ענו|להגיש|מהחומר|בעבודה)$/;
+const kw=l=>[...new Set((l.match(/[\u0590-\u05FFa-zA-Z]{4,}/g)||[]).filter(w=>!STOP.test(w)).map(w=>w.replace(/^[ובהלמש](?=.{4})/,"").toLowerCase()))];
+const reqs=tx=>tx.split("\n").map(x=>x.trim()).filter(l=>l.length>=8&&/(יש ל|עליכם|נדרש|הגישו|כתבו|הסבירו|השוו|פתרו|ענו|\?|שאלה\s*\d)/.test(l)).slice(0,12);
+const dateIn=tx=>{const m=tx.match(/(\d{1,2})[./](\d{1,2})[./](\d{4})/);if(!m)return"";const d=new Date(+m[3],m[2]-1,+m[1]);return isNaN(d)?"":`${m[3]}-${String(m[2]).padStart(2,"0")}-${String(m[1]).padStart(2,"0")}`};
+function buildDraft(srcs,g){
+ const mk=(t,min,desc,cond,src)=>({id:uid(),t,min,desc,cond,done:false,prio:2,post:0,src}),notes=[],conf=[];
+ const seen=g?(g.src||[]).flatMap(s=>(s.secs||[]).map(c=>({s,c}))):[],mats=[];
+ srcs.filter(s=>s.kind=="mat").forEach(s=>s.secs.forEach(c=>{const m=seen.find(o=>nz(o.c.title)==nz(c.title));
+  if(m){if(nz(m.c.text)==nz(c.text))notes.push(`“${c.title}” כבר קיים ב־${m.s.name} ולא נוסף שוב`);else conf.push({a:m,b:{s,c}})}else{mats.push({s,c});seen.push({s,c})}}));
+ const ms=[],gs=Math.ceil(mats.length/8)||1;
+ for(let i=0;i<mats.length;i+=gs){const grp=mats.slice(i,i+gs);
+  const tasks=grp.flatMap(({s,c})=>{const src={sid:s.id,sec:c.id,name:s.name,loc:loc(c)};return[mk(`קריאת “${c.title}”`,rd(c.words),`קראו את הסעיף ${loc(c)} ב־${s.name}`,"קראתי את הסעיף וסימנתי מושגים",src),mk(`סיכום “${c.title}” במילים שלכם`,10,"כתבו 3–5 משפטי סיכום על סעיף זה בלבד","סיכום של 3–5 משפטים",src)]});
+  ms.push({id:uid(),t:grp.length==1?grp[0].c.title:`${grp[0].c.title} – ${grp[grp.length-1].c.title}`,tasks})}
+ if(mats.length>1)ms.push({id:uid(),t:"חזרה",tasks:[mk(`חזרה על כל הסעיפים (${mats.length})`,Math.min(60,mats.length*5),"עברו על הסיכומים שכתבתם","עברתי על כל הסיכומים",{sid:mats[0].s.id,sec:mats[0].c.id,name:"המקורות שצורפו",loc:`${mats.length} סעיפים`})]});
+ const rq=srcs.filter(s=>s.kind=="instr").flatMap(s=>reqs(s.text).map((l,i)=>({s,l,i})));
+ const all=nz((g?(g.src||[]):[]).concat(srcs).filter(s=>s.kind=="mat").map(s=>(s.secs||[]).map(c=>c.title+" "+c.text).join(" ")).join(" ")),gaps=[];
+ if(rq.length)ms.push({id:uid(),t:"דרישות המטלה",tasks:rq.map(({s,l,i})=>{const k=kw(l),cov=k.length?k.filter(w=>all.includes(w)).length/k.length:1;if(cov<0.3)gaps.push(l);return mk(l.slice(0,120),20,`דרישה מההוראות: ${l}`,"הדרישה הושלמה",{sid:s.id,sec:null,name:s.name,loc:`שורה ${i+1}`,ex:l})})});
+ return{ms,notes,conf,gaps,dl:dateIn(srcs.filter(s=>s.kind=="instr").map(s=>s.text).join("\n")),srcs,gid:g?g.id:null,nreq:rq.length}}
+function analyzeDraft(){DR=buildDraft(DS,null);renderDraft()}
+function rmDT(mi,ti){DR.ms[mi].tasks.splice(ti,1);if(!DR.ms[mi].tasks.length)DR.ms.splice(mi,1);renderDraft()}
+function renderDraft(){const D=DR,tot=D.ms.reduce((a,m)=>a+m.tasks.reduce((b,t)=>b+t.min,0),0);
+ show(`<main><h1>ניתוח המקורות</h1><div class="card" style="background:var(--acs)">מצב מקור בלבד פעיל: המשימות נבנות רק מהטקסט שסיפקתם. מחקר חיצוני כבוי.</div>
+ <div class="card"><b>מה בוצע בפועל</b><div class="mut">התקבלו ${D.srcs.length} מקורות · חולצו ${D.srcs.reduce((a,s)=>a+(s.words||0),0)} מילים · זוהו ${D.srcs.reduce((a,s)=>a+(s.kind=="mat"?s.secs.length:0),0)} סעיפים · זוהו ${D.nreq} דרישות בהוראות${D.dl?` · תאריך שנמצא בהוראות: ${D.dl}`:""}</div>${D.srcs.map(s=>`<div class="mut">• ${esc(s.name)} (${KINDS[s.kind]}): ${esc(s.status)}</div>`).join("")}</div>
+ ${D.gaps.length?`<div class="card" style="background:var(--wrs);color:var(--wr)"><b>ייתכן שחסר בחומר</b> (בדיקה לפי מילות מפתח, לא הבנה מלאה):${D.gaps.map(x=>`<div>• ${esc(x)}</div>`).join("")}<div>אפשר להוסיף מקור. חיפוש חיצוני לא נתמך בגרסה זו ולא יופעל לבד.</div></div>`:""}
+ ${D.conf.map(c=>`<div class="card" style="background:var(--wrs);color:var(--wr)">ניגוד אפשרי: הכותרת “${esc(c.a.c.title)}” מופיעה ב־${esc(c.a.s.name)} וב־${esc(c.b.s.name)} עם תוכן שונה. לא נבחר ביניהם ולא נוצרו משימות לסעיף השני.</div>`).join("")}
+ ${D.notes.map(x=>`<div class="mut">${esc(x)}</div>`).join("")}
+ <h2>תוכנית מוצעת · כ־${tot} דק׳</h2>
+ ${D.ms.length?D.ms.map((m,mi)=>`<div class="card"><b>${esc(m.t)}</b>${m.tasks.map((t,ti)=>`<div class="task"><div style="flex:1">${esc(t.t)}<div class="mut">${t.min} דק׳ · ${esc(t.src.name)}, ${esc(t.src.loc)}</div></div><button onclick="rmDT(${mi},${ti})" aria-label="הסרה">✕</button></div>`).join("")}</div>`).join(""):`<div class="card">לא נוצרו משימות. הדביקו חומר לימוד או הוראות עם דרישות ברורות.</div>`}
+ ${D.ms.length?`<div class="card"><b>תזמון</b><label>דקות ללמידה ביום<input id="pd" type="number" min="10" max="480" value="${S.avail}"></label><div class="row">${["א","ב","ג","ד","ה","ו","ש"].map((d,i)=>`<label class="row" style="gap:4px"><input type="checkbox" style="width:20px;margin:0" id="dy${i}" ${i<6?"checked":""}>${d}</label>`).join("")}</div></div>`:""}
+ <div class="row"><button class="p" onclick="approveDraft()" ${D.ms.length?"":"disabled"}>אישור ושמירה</button><button onclick="ST=null;close_()">חזרה</button></div></main>`)}
+function approveDraft(){const D=DR,pd=Math.max(10,+$("pd").value||S.avail),days=[0,1,2,3,4,5,6].filter(i=>$("dy"+i).checked);let g;
+ const strip=s=>({id:s.id,name:s.name,kind:s.kind,link:s.link,status:s.status,words:s.words,text:s.kind=="mat"?undefined:s.text,secs:s.secs});
+ if(D.gid){g=S.goals.find(x=>x.id==D.gid);g.ms.push(...D.ms);g.src=(g.src||[]).concat(D.srcs.map(strip))}
+ else{g={id:uid(),title:DF.t,cat:DF.c||"אישי",deadline:DF.d||D.dl||"",ms:D.ms,src:D.srcs.map(strip)};S.goals.push(g)}
+ const tasks=D.ms.flatMap(m=>m.tasks),end=g.deadline?new Date(g.deadline):new Date(Date.now()+30*864e5);let i=0;
+ for(const dt=new Date();dt<=end&&i<tasks.length;dt.setDate(dt.getDate()+1)){if(!days.includes(dt.getDay()))continue;let u=0;while(i<tasks.length&&(u==0||u+tasks[i].min<=pd)){tasks[i].due=dt.toISOString().slice(0,10);u+=tasks[i].min;i++}}
+ const left=tasks.length-i,gid=g.id,add=!!D.gid;DS=[];DF={};ST=null;DR=null;tab="goals";sub=gid;save();
+ show(`<main><h1>${add?"המקור נוסף":"היעד נוצר"}</h1>${left?`<div class="card" style="background:var(--wrs);color:var(--wr)">${left} מתוך ${tasks.length} משימות לא נכנסו בזמן שהוגדר ונשארו בלי תאריך. לא הוסרו נושאים. אפשר להגדיל זמן יומי, להוסיף ימים, להזיז את תאריך היעד או לבחור מה לצמצם.</div>`:`<div class="card">כל ${tasks.length} המשימות שובצו בלוח (עד ${pd} דק׳ ביום).</div>`}<button class="p" onclick="close_()">למשימות</button></main>`)}
+function openSrc(gid){ST=gid;if(!gid&&$("gt"))DF={t:$("gt").value,d:$("gd").value,c:$("gc").value};
+ show(`<main><h1>הוספת מקור</h1><label>שם<input id="sn1" placeholder="למשל: חומר לימוד בהיסטוריה"></label><label>סוג<select id="sk"><option value="mat">חומר לימוד</option><option value="instr">הוראות מטלה</option><option value="ctx">הקשר נוסף</option></select></label><label>הדביקו טקסט (אפשר לסמן עמודים בשורה כמו “עמוד 4”)<textarea id="st" rows="7"></textarea></label><label>או העלו קובץ טקסט (txt, md)<input type="file" onchange="readFile(this)"></label><label>קישור (נשמר כהפניה בלבד)<input id="sl" placeholder="https://"></label><div id="se" style="color:var(--wr)"></div><p class="mut">קישורים אינם נקראים אוטומטית. PDF, Word, PowerPoint ותמונות דורשים עיבוד בשרת ואינם נתמכים כאן, ולכן הדביקו את הטקסט. התוכן נשמר במכשיר זה בלבד.</p><div class="row"><button class="p" onclick="addSrc()">הוספה</button><button onclick="ST=null;close_()">ביטול</button></div></main>`)}
+function readFile(i){const f=i.files[0];if(!f)return;
+ if(!/\.(txt|md|csv)$/i.test(f.name))return $("se").textContent=`הקובץ ${f.name} אינו נתמך לניתוח כאן. העתיקו את הטקסט והדביקו אותו.`;
+ if(f.size>4e5)return $("se").textContent="הקובץ גדול מדי (מעל 400KB)";
+ const r=new FileReader();r.onload=()=>{$("st").value=String(r.result);if(!$("sn1").value)$("sn1").value=f.name};r.readAsText(f)}
+function addSrc(){const nm=$("sn1").value.trim()||"מקור",k=$("sk").value,tx=$("st").value,lk=$("sl").value.trim();
+ if(!tx.trim()&&!lk)return $("se").textContent="הדביקו טקסט, העלו קובץ טקסט או הוסיפו קישור";
+ if(tx.length>4e5)return $("se").textContent="הטקסט גדול מדי";
+ if(lk&&!/^https?:\/\//i.test(lk))return $("se").textContent="קישור חייב להתחיל ב־http או https";
+ const s={id:uid(),name:nm,kind:k,link:lk,text:tx,secs:[],words:0};
+ if(tx.trim()){s.words=wc(tx);if(k=="mat"){s.secs=parse(tx);s.status=`נותח: ${s.secs.length} סעיפים`}else s.status="נקלט כטקסט"}else s.status="קישור בלבד, לא נותח. כדי להשתמש בתוכן הדביקו אותו או העלו קובץ";
+ if(ST){DR=buildDraft([s],S.goals.find(x=>x.id==ST));renderDraft()}else{DS.push(s);close_()}}
+function viewSrc(tid){const r=findT(tid);if(!r||!r.t.src)return;const s=(r.g.src||[]).find(x=>x.id==r.t.src.sid),c=s&&(s.secs||[]).find(x=>x.id==r.t.src.sec);
+ show(`<main><div class="mut">${esc(r.t.src.name)} · ${esc(r.t.src.loc)}</div><h1>${esc(r.t.t)}</h1>${c?`<div class="card" style="white-space:pre-wrap">${esc(c.text)}</div>`:r.t.src.ex?`<div class="card">${esc(r.t.src.ex)}</div>`:`<div class="card">המקור הוסר או לא נשמר כטקסט.</div>`}<button onclick="close_()">סגירה</button></main>`)}
+function rmSrc(gid,sid){const g=S.goals.find(x=>x.id==gid),ts=g.ms.flatMap(m=>m.tasks).filter(t=>t.src&&t.src.sid==sid);
+ if(!confirm(`להסיר את המקור? ${ts.length} משימות מבוססות עליו.`))return;
+ if(ts.length&&confirm("למחוק גם את המשימות האלה? ביטול = להשאיר אותן עם סימון “המקור הוסר”.")){g.ms.forEach(m=>m.tasks=m.tasks.filter(t=>!(t.src&&t.src.sid==sid)))}
+ else ts.forEach(t=>{t.src.loc+=" (המקור הוסר)"});
+ g.src=g.src.filter(s=>s.id!=sid);save();render()}
+function cloze(tid){const r=findT(tid),s=(r.g.src||[]).find(x=>x.id==r.t.src.sid),c=s&&(s.secs||[]).find(x=>x.id==r.t.src.sec);
+ const ss=c?c.text.split(/(?<=[.!?])\s+/).map(x=>x.trim()).filter(x=>x.length>=40&&x.length<=220):[];
+ CQ=ss.filter((_,i)=>i%Math.max(1,Math.floor(ss.length/3))==0).slice(0,3).map(x=>{const w=(x.match(/[\u0590-\u05FFa-zA-Z0-9]{5,}/g)||[]).sort((a,b)=>b.length-a.length)[0];return w?{q:x.replace(w,"_____"),a:w,full:x}:null}).filter(Boolean);
+ show(`<main><h1>בדקו את עצמכם</h1><p class="mut">שאלות שנוצרו אוטומטית ממשפטים בסעיף “${esc(r.t.src.loc)}” בלבד.</p>${CQ.length?CQ.map((x,i)=>`<div class="card">${esc(x.q)}<input id="cq${i}" aria-label="תשובה"><div id="cr${i}"></div></div>`).join("")+`<button class="p" onclick="chkCloze()">בדיקה</button>`:`<div class="card">אין בסעיף מספיק משפטים ארוכים ליצירת שאלות.</div>`} <button onclick="close_()">סגירה</button></main>`)}
+function chkCloze(){CQ.forEach((x,i)=>{const ok=nz($("cq"+i).value)==nz(x.a);$("cr"+i).innerHTML=`<div style="color:${ok?"var(--ac)":"var(--wr)"}">${ok?"נכון":"לא מדויק"}. במקור: ${esc(x.full)}</div>`})}
+// ---- UI helpers ----
+const hello=()=>{const h=new Date().getHours();return h<5?"לילה טוב":h<12?"בוקר טוב":h<18?"צהריים טובים":"ערב טוב"};
+const prog=g=>{const t=g.ms.flatMap(m=>m.tasks);return t.length?Math.round(100*t.filter(x=>x.done).length/t.length):0};
+function taskRow(t,g){return`<div class="task ${t.done?"done":""}"><input type="checkbox" aria-label="סימון משימה" ${t.done?"checked":""} onchange="toggle('${t.id}')"><div style="flex:1"><div class="tt">${esc(t.t)}</div><div class="mut">${t.min} דק׳ · ${esc(g.title)}${t.post>1?` · נדחתה ${t.post} פעמים`:""}</div>${attChip(t)}${t.post>1&&!t.done?`<button style="margin-top:6px" onclick="splitTask('${t.id}')">נראה שהמשימה גדולה — פרקו אותה</button>`:""}</div></div>`}
+function toggle(id){const r=findT(id);if(!r)return;r.t.done=!r.t.done;if(r.t.done)logDone(r.t,r.g);else S.log=S.log.filter(l=>l.id!=id);save();render();if(r.t.done)burst()}
+
+// ---- views ----
+const V={
+home(){
+ const n=nextAction(),tk=allTasks().filter(t=>!t.done),dn=S.log.filter(l=>l.d==today()&&l.type=="task").length;
+ const dl=S.goals.filter(g=>g.deadline).sort((a,b)=>a.deadline>b.deadline?1:-1).slice(0,3);
+ const d=avail()[0];
+ return`<h1>${hello()}${S.name?`, ${esc(S.name)}`:""}</h1><div class="mut">${new Date().toLocaleDateString("he-IL",{weekday:"long",day:"numeric",month:"long"})}</div>
+ <div class="hero"><div class="mut">מה לעשות עכשיו?</div>
+ <div class="row" style="margin:8px 0"><label class="mut">זמן פנוי <select style="width:auto;display:inline;background:transparent;color:inherit" onchange="S.avail=+this.value;S.skip={};save();render()">${[10,20,30,45,60].map(v=>`<option ${v==S.avail?"selected":""} value="${v}" style="color:#000">${v} דק׳</option>`).join("")}</select></label>
+ <label class="mut">אנרגיה <select style="width:auto;display:inline;background:transparent;color:inherit" onchange="S.energy=this.value;save();render()">${[["high","גבוהה"],["normal","רגילה"],["low","נמוכה"]].map(([v,l])=>`<option style="color:#000" value="${v}" ${S.energy==v?"selected":""}>${l}</option>`).join("")}</select></label></div>
+ ${n?`<h2 style="margin:6px 0">${esc(n.t.t)}</h2><div class="mut">${n.t.min} דק׳ · ${esc(n.t.g.title)}</div>${attChip(n.t)}<ul style="padding-inline-start:18px;margin:8px 0">${n.why.map(w=>`<li>${esc(w)}</li>`).join("")}</ul>
+ <div class="row"><button class="p" onclick="focus('${n.t.id}')">התחלה</button><button onclick="skipT('${n.t.id}',0)">המלצה אחרת</button><button onclick="skipT('${n.t.id}',1)">אין לי זמן</button><button onclick="skipT('${n.t.id}',2)">דחייה</button></div>`
+ :`<p>אין משימות פתוחות. אפשר לנוח, או ללמוד משהו קטן.</p><div class="row"><button class="p" onclick="go('disc')">לגילוי</button><button onclick="go('goals');sub='new'">יעד חדש</button></div>`}</div>
+ ${!n&&d?"":d&&n?`<div class="card"><div class="mut">רעיון לרגע פנוי (אופציונלי)</div><b>${esc(d.title)}</b> <span class="tag">${d.min} דק׳</span><div><button style="margin-top:6px" onclick="openAct('${d.id}')">פתיחה</button></div></div>`:""}
+ <div class="row"><button class="p" onclick="cap()">＋ רעיון מהיר</button><button onclick="blocked()">אני לא יודע/ת איפה להתחיל</button></div>
+ <h2>היום · הושלמו ${dn}</h2><div class="card">${tk.length?tk.slice(0,5).map(t=>taskRow(t,t.g)).join(""):`<span class="mut">אין משימות פתוחות. צרו יעד כדי להתחיל.</span>`}</div>
+ ${dl.length?`<h2>תאריכי יעד</h2>`+dl.map(g=>`<div class="card row sp"><span>${esc(g.title)}</span><span class="tag w">${g.deadline}</span></div>`).join(""):""}
+ ${S.inbox.length?`<h2>תיבת קלט (${S.inbox.length})</h2><div class="card">${S.inbox.map(i=>`<div class="row sp task"><span>${esc(i.text)}</span><span class="row"><button onclick="inbToTask('${i.id}')">למשימה</button><button onclick="inbDel('${i.id}')" aria-label="מחיקה">✕</button></span></div>`).join("")}</div>`:""}`},
+goals(){
+ if(sub=="new")return`<h1>יעד חדש</h1><p class="mut">התוכנית נבנית מתבניות מובנות (ללא AI). אפשר לערוך הכול אחרי היצירה.</p>
+ <label>מה רוצים להשיג?<input id="gt" value="${esc(DF.t||"")}" placeholder="למשל: להתכונן למבחן בהיסטוריה"></label>
+ <label>תחום<select id="gc"><option>אישי</option><option>לימודים</option><option>עסקים</option><option>מיומנות</option></select></label>
+ <label>תאריך יעד (אופציונלי)<input id="gd" type="date" value="${esc(DF.d||"")}"></label><h2>מקורות וחומרים (אופציונלי)</h2>${DS.map((x,i)=>`<div class="card row sp"><div><b>${esc(x.name)}</b> <span class="tag">${KINDS[x.kind]}</span><div class="mut">${esc(x.status)}${x.words?` · ${x.words} מילים`:""}</div></div><button onclick="DS.splice(${i},1);render()" aria-label="הסרה">✕</button></div>`).join("")}<button onclick="openSrc(null)">＋ הוספת מקור</button>${DS.length?`<div class="mut" style="margin-top:8px">מצב מקור בלבד: התוכנית תיבנה רק מהחומרים שהוספתם.</div>`:""}<div id="ge" class="mut" style="color:var(--wr)"></div>
+ <div class="row"><button class="p" onclick="addGoal()">${DS.length?"ניתוח המקורות":"יצירת תוכנית"}</button><button onclick="sub=null;render()">ביטול</button></div>`;
+ if(sub&&sub!="new"){const g=S.goals.find(x=>x.id==sub);if(!g){sub=null;return V.goals()}
+  const h=g.ms.flatMap(m=>m.tasks).reduce((a,t)=>a+(t.done?0:t.min),0);
+  let feas="";if(g.deadline){const days=Math.ceil((new Date(g.deadline)-Date.now())/864e5);const cap=Math.max(0,days)*(S.avail*0.6);feas=days<0?`<div class="card tag w">תאריך היעד עבר</div>`:h>cap?`<div class="card" style="background:var(--wrs);color:var(--wr)">נשארו כ־${h} דק׳ עבודה, ובהנחה של ${Math.round(S.avail*0.6)} דק׳ ביום יש כ־${Math.round(cap)} דק׳ עד היעד. אפשר לצמצם היקף, להזיז תאריך או להקצות יותר זמן.</div>`:`<div class="card tag">התוכנית ריאלית לפי הזמן שהזנתם (כ־${h} דק׳ נותרו).</div>`}
+  return`<button onclick="sub=null;render()">→ חזרה</button><h1>${esc(g.title)}</h1><div class="bar"><i style="width:${prog(g)}%"></i></div><div class="mut">${prog(g)}% הושלמו${g.deadline?` · יעד ${g.deadline}`:""}</div>${feas}
+  ${g.ms.map(m=>`<h2>${esc(m.t)}</h2><div class="card">${m.tasks.map(t=>taskRow(t,g)+`<div class="mut" style="margin-inline-start:32px">הושלם כש: ${esc(t.cond)}${t.src?` · מקור: ${esc(t.src.name)}, ${esc(t.src.loc)} <a href="#" onclick="viewSrc('${t.id}');return false">הצגה</a>`:""}${t.due?` · מתוזמנת ל־${t.due}`:""} · <a href="#" onclick="splitTask('${t.id}');return false">פירוק</a> · <a href="#" onclick="delT('${t.id}');return false">מחיקה</a></div>`).join("")}<div class="row" style="margin-top:8px"><input id="nt${m.id}" placeholder="משימה חדשה"><button onclick="addT('${g.id}','${m.id}')">הוספה</button></div></div>`).join("")}
+  <h2>מקורות</h2>${(g.src||[]).map(x=>`<div class="card row sp"><div><b>${esc(x.name)}</b> <span class="tag">${KINDS[x.kind]}</span><div class="mut">${esc(x.status)}</div></div><button onclick="rmSrc('${g.id}','${x.id}')">הסרה</button></div>`).join("")||`<div class="mut">אין מקורות מצורפים</div>`}<div class="row" style="margin:8px 0"><button onclick="openSrc('${g.id}')">＋ הוספת מקור</button></div><button onclick="if(confirm('למחוק את היעד?')){S.goals.filter(x=>x.id==='${g.id}').forEach(x=>x.ms.forEach(m=>m.tasks.forEach(fclean)));S.goals=S.goals.filter(x=>x.id!=='${g.id}');sub=null;save();render()}">מחיקת יעד</button>`}
+ return`<div class="row sp"><h1>יעדים</h1><button class="p" onclick="sub='new';render()">＋ יעד</button></div>
+ ${S.goals.length>3?`<div class="card" style="background:var(--wrs);color:var(--wr)">יש ${S.goals.length} יעדים פעילים. כדאי להשאיר 3 פעילים ולדחות את השאר. ההחלטה שלכם.</div>`:""}
+ ${S.goals.length?S.goals.map(g=>`<div class="card" onclick="sub='${g.id}';render()" style="cursor:pointer"><div class="row sp"><h3>${esc(g.title)}</h3><span class="tag">${esc(g.cat)}</span></div><div class="bar" style="margin:8px 0"><i style="width:${prog(g)}%"></i></div><div class="mut">${prog(g)}% · ${g.ms.length} אבני דרך</div></div>`).join(""):`<div class="card">עוד אין יעדים. ספרו מה אתם רוצים להשיג, ונפרק את זה לצעדים קטנים.</div>`}`},
+cal(){
+ const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()+i);return d});
+ const un=allTasks().filter(t=>!t.done);
+ return`<h1>לוח שבועי</h1><p class="mut">משימות משובצות לפי תאריך יעד הקרוב ביותר. משימות בלי תאריך מופיעות ברשימת הממתינות.</p>
+ ${days.map(d=>{const k=d.toISOString().slice(0,10);const ts=un.filter(t=>(t.due||t.g.deadline)==k);return`<div class="card"><b>${d.toLocaleDateString("he-IL",{weekday:"long",day:"numeric",month:"numeric"})}</b>${ts.length?ts.map(t=>`<div class="mut">• ${esc(t.t)} (${t.min} דק׳)</div>`).join(""):`<div class="mut">פנוי</div>`}</div>`}).join("")}
+ <h2>ממתינות לשיבוץ (${un.filter(t=>!(t.due||t.g.deadline)).length})</h2><div class="card">${un.filter(t=>!(t.due||t.g.deadline)).slice(0,8).map(t=>taskRow(t,t.g)).join("")||`<span class="mut">אין</span>`}</div>`},
+disc(){
+ const a=avail();
+ return`<h1>גילוי</h1><p class="mut">פעילויות קצרות שמלמדות משהו. הכול אופציונלי.</p>
+ <div class="row chips">${[5,10,20,45].map(v=>`<button class="${S.avail==v?"on":""}" onclick="S.avail=${v};save();render()">${v} דק׳</button>`).join("")}</div>
+ <div class="row" style="margin:10px 0"><button class="p" onclick="openSurprise()">הפתיעו אותי</button></div>
+ ${a.length?a.map(x=>`<div class="card"><div class="row sp"><h3>${esc(x.title)}</h3><span class="tag">${x.min} דק׳</span></div><div class="mut">${esc(x.cat)}</div><div class="row" style="margin-top:8px"><button class="p" onclick="openAct('${x.id}')">התחלה</button><button onclick="S.saved.includes('${x.id}')||S.saved.push('${x.id}');save();render()">${S.saved.includes(x.id)?"נשמר":"שמירה"}</button></div></div>`).join(""):`<div class="card">אין פעילות מתאימה לזמן הזה. נסו משך אחר או “הפתיעו אותי”.</div>`}
+ <h2>הושלמו (${S.dc.length})</h2><div class="mut">${S.dc.map(id=>ACT.find(x=>x.id==id)?.title).filter(Boolean).map(esc).join(" · ")||"עדיין לא"}</div>`},
+prog(){
+ const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);const k=d.toISOString().slice(0,10);return{k,l:d.toLocaleDateString("he-IL",{weekday:"narrow"}),n:S.log.filter(x=>x.d==k&&x.type=="task").length}});
+ const mx=Math.max(1,...days.map(d=>d.n)),withAct=S.log.filter(l=>l.act&&l.est);
+ const diff=withAct.length?Math.round(withAct.reduce((a,l)=>a+l.act-l.est,0)/withAct.length):null;
+ return`<h1>התקדמות</h1><p class="mut">הנתונים כאן נמדדו מהפעילות שלכם בפועל.</p>
+ <div class="card"><b>משימות שהושלמו ב־7 ימים</b><div class="cols" style="margin-top:8px">${days.map(d=>`<div><i style="height:${d.n/mx*70}px"></i>${d.n}<br>${d.l}</div>`).join("")}</div></div>
+ <div class="card">סה״כ משימות: <b>${S.log.filter(l=>l.type=="task").length}</b> · פעילויות גילוי: <b>${S.dc.length}</b> · יעדים: <b>${S.goals.length}</b></div>
+ <div class="card">${diff===null?`אין עדיין מספיק נתוני זמן בפועל. סיימו משימה במצב מיקוד כדי לראות הערכה מול ביצוע.`:`בממוצע, משימות לקחו ${Math.abs(diff)} דק׳ ${diff>0?"יותר":"פחות"} מההערכה (על סמך ${withAct.length} משימות).`}</div>
+ <h2>הגדרות ופרטיות</h2><div class="card"><label>שם<input value="${esc(S.name)}" onchange="S.name=this.value;save()"></label>
+ <label class="row"><input type="checkbox" style="width:22px;flex:none" ${swOn()?"checked":""} onchange="S.swipe=this.checked;save()">ניווט באמצעות החלקה</label><label class="row"><input type="checkbox" style="width:22px;flex:none" ${S.swInv?"checked":""} onchange="S.swInv=this.checked;save()">היפוך כיוון ההחלקה</label><div class="mut">פועל במסכי מגע בלבד. בלוח החודשי החלקה מחליפה חודש. הניווט בלחיצה והחצים במקלדת תמיד זמינים.</div><div class="row"><button onclick="exp()">גיבוי ושחזור</button><button onclick="openOB()">הצגת ההיכרות מחדש</button><button onclick="openQ()">העדפות גילוי</button><button onclick="openSurprise()">מכונת ההפתעות</button><button onclick="if(confirm('למחוק את כל הנתונים?')){try{Object.keys(localStorage).filter(k=>k.startsWith(FP)).forEach(k=>localStorage.removeItem(k))}catch(e){}S=structuredClone(D);save();render()}">מחיקת כל הנתונים</button></div>
+ <p class="mut">הנתונים נשמרים בדפדפן הזה בלבד${saveOk?"":" (השמירה נכשלה: האחסון חסום)"}. Smart Time, מנטור AI, ניתוח חומרי לימוד ויומן עדיין לא מחוברים בגרסה זו.</p></div>`}
+};
+
+// ---- monthly planner + design studio ----
+const fd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+let CM={y:new Date().getFullYear(),m:new Date().getMonth()},CS=fd(new Date()),PD=null;
+const PLD={theme:"minimal",cust:{},font:null,deco:null,dens:"cozy",side:true,done:true,img:"",pos:"center",op:.15};
+const ev=()=>S.ev||(S.ev={}),nt=()=>S.nt||(S.nt={}),mg=()=>S.mg||(S.mg={}),plm=()=>S.plm||(S.plm={});
+const THEMES={
+ botanical:{n:"בוטני (Botanical)",c:{bg:"#FBF8F2",cell:"#FFFEFB",line:"#E3D9C6",tx:"#3B3328",ac:"#6F8A5F"},f:"serif",d:"floral"},
+ minimal:{n:"מינימלי (Minimal)",c:{bg:"#FFFFFF",cell:"#FFFFFF",line:"#DADDE2",tx:"#1F2328",ac:"#3A3F47"},f:"sans",d:"none"},
+ warm:{n:"בז׳ חם (Warm Beige)",c:{bg:"#F3E9DC",cell:"#FAF3EA",line:"#D9C4A9",tx:"#4A3626",ac:"#9A6B43"},f:"serif",d:"none"},
+ pastel:{n:"פסטל (Pastel)",c:{bg:"#FDF2F6",cell:"#FFFFFF",line:"#F0D4E0",tx:"#3D3550",ac:"#8E6BC9"},f:"sans",d:"none"},
+ dark:{n:"כהה (Dark)",c:{bg:"#181B22",cell:"#20242D",line:"#343A47",tx:"#ECEFF4",ac:"#7FD1C4"},f:"sans",d:"none"},
+ classic:{n:"קלאסי (Classic)",c:{bg:"#F6EFDD",cell:"#FBF6E7",line:"#CDBE9C",tx:"#35291B",ac:"#8B2E2E"},f:"serif",d:"corner"}};
+const PALS=[["ים","#2F7F9E"],["יער","#4F7A4B"],["שקיעה","#B5532F"],["לבנדר","#7B61B8"],["ורד","#B8506E"],["גרפיט","#3E4650"]];
+const BGS=[["לבן","#FFFFFF","#FFFFFF","#DADDE2","#1F2328"],["שמנת","#F6EFDD","#FBF6E7","#CDBE9C","#35291B"],["בז׳","#F3E9DC","#FAF3EA","#D9C4A9","#4A3626"],["ורדרד","#FDF2F6","#FFFFFF","#F0D4E0","#3D3550"],["אפור בהיר","#EEF1F5","#FFFFFF","#D5DAE2","#1F2328"],["כהה","#181B22","#20242D","#343A47","#ECEFF4"]];
+const lum=h=>{const c=[1,3,5].map(i=>{const v=parseInt(h.slice(i,i+2),16)/255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const ctr=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const onAc=a=>ctr(a,"#ffffff")>=ctr(a,"#111111")?"#ffffff":"#111111";
+const cols=c=>Object.assign({},(THEMES[c.theme]||THEMES.minimal).c,c.cust||{});
+const okC=k=>ctr(k.tx,k.cell)>=4.5&&ctr(k.tx,k.bg)>=4.5&&ctr(k.line,k.cell)>=1.15&&ctr(k.ac,k.cell)>=3;
+const ymK=()=>`${CM.y}-${String(CM.m+1).padStart(2,"0")}`;
+const cfg=ym=>Object.assign({},PLD,S.pl||{},plm()[ym]||{});
+const leaf=(x,y,r)=>`<ellipse cx="${x}" cy="${y}" rx="13" ry="5" transform="rotate(${r} ${x} ${y})"/>`;
+const sprig=p=>`<svg class="dc" viewBox="0 0 120 120" width="110" height="110" aria-hidden="true" style="${p}"><path d="M8 112C30 72 52 40 104 8" fill="none" stroke="currentColor" stroke-width="1.6"/><g fill="currentColor">${leaf(24,84,-55)}${leaf(38,64,40)}${leaf(54,48,-50)}${leaf(74,32,38)}${leaf(94,16,-45)}</g></svg>`;
+const corner=p=>`<svg class="dc" viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" style="${p}"><path d="M4 44V4h40M10 38V10h28" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>`;
+const decoS=d=>d=="floral"?sprig("top:0;left:0")+sprig("bottom:0;right:0;transform:rotate(180deg)"):d=="corner"?corner("top:6px;left:6px")+corner("top:6px;right:6px;transform:rotate(90deg)")+corner("bottom:6px;right:6px;transform:rotate(180deg)")+corner("bottom:6px;left:6px;transform:rotate(270deg)"):"";
+const dayItems=(d,c)=>({t:allTasks().filter(x=>(x.due||x.g.deadline)==d&&(c.done||!x.done)),e:ev()[d]||[]});
+function planner(c,live){
+ const k=cols(c),th=THEMES[c.theme]||THEMES.minimal,font=c.font||th.f,deco=c.deco==null?th.d:c.deco,{y,m}=CM,off=new Date(y,m,1).getDay(),dim=new Date(y,m+1,0).getDate(),td=fd(new Date()),rows=Math.ceil((off+dim)/7),mx=c.dens=="compact"?1:2;
+ const vars=`--pbg:${k.bg};--pcell:${k.cell};--pline:${k.line};--ptx:${k.tx};--pac:${k.ac};--pacx:${onAc(k.ac)};--pch:${c.dens=="compact"?58:84}px`;
+ const cells=[...Array(42)].map((_,i)=>{const dt=new Date(y,m,1-off+i),d=fd(dt),cur=dt.getMonth()==m,it=cur?dayItems(d,c):{t:[],e:[]},all=[...it.e.map(x=>({e:1,x})),...it.t.map(x=>({e:0,x}))];
+  return`<div class="pc${cur?"":" off"}${d==td?" td":""}${live&&d==CS?" sl":""}" ${live&&cur?`role="gridcell" tabindex="0" aria-label="${dt.getDate()}" onclick="selD('${d}')" onkeydown="if(event.key=='Enter'||event.key==' '){event.preventDefault();selD('${d}')}" ondragover="event.preventDefault()" ondrop="dropT(event,'${d}')"`:""}><span class="pn">${dt.getDate()}</span>${all.slice(0,mx).map(a=>a.e?`<span class="ch ev">${esc(a.x.t)}</span>`:`<span class="ch tk${a.x.done?" dn":""}" ${live?`draggable="true" ondragstart="dragT(event,'${a.x.id}')"`:""}>${esc(a.x.t)}</span>`).join("")}${all.length>mx?`<span class="mr">+${all.length-mx}</span>`:""}</div>`}).slice(0,rows*7).join("");
+ const mini=[...Array(42)].map((_,i)=>{const dt=new Date(y,m,1-off+i),d=fd(dt);return dt.getMonth()==m?`<div class="${d==td?"td ":""}${live&&d==CS?"sl":""}" ${live?`role="button" tabindex="0" onclick="selD('${d}')" onkeydown="if(event.key=='Enter')selD('${d}')"`:""}>${dt.getDate()}</div>`:"<div></div>"}).slice(0,rows*7).join("");
+ const ym=ymK(),gl=mg()[ym]||[];
+ const goals=`<h3>מטרות החודש</h3>${gl.length?gl.map(g=>`<div class="row" style="flex-wrap:nowrap;margin:4px 0"><input type="checkbox" ${g.done?"checked":""} ${live?`onchange="togMG('${g.id}')"`:"disabled"} aria-label="סימון מטרה"><span style="flex:1;${g.done?"text-decoration:line-through;opacity:.6":""}">${esc(g.t)}</span>${live?`<button onclick="delMG('${g.id}')" aria-label="מחיקה">✕</button>`:""}</div>`).join(""):`<div style="opacity:.65;font-size:13px">עוד אין מטרות לחודש</div>`}${live?`<div class="row" style="flex-wrap:nowrap;margin-top:6px"><input id="mgn" placeholder="מטרה חדשה"><button onclick="addMG()">הוספה</button></div>`:""}`;
+ const its=dayItems(CS,{done:true}),dd=new Date(CS+"T12:00:00");
+ const detail=live?`<div class="pdt"><h3>${dd.toLocaleDateString("he-IL",{weekday:"long",day:"numeric",month:"long"})}</h3>${its.t.map(t=>`<div class="row" style="flex-wrap:nowrap;margin:4px 0"><input type="checkbox" ${t.done?"checked":""} onchange="toggle('${t.id}')" aria-label="סימון משימה"><span style="flex:1">${esc(t.t)} <small>(${t.min} דק׳)</small></span><input type="date" value="${t.due||""}" onchange="setDue('${t.id}',this.value)" aria-label="העברה לתאריך"></div>`).join("")}${its.e.map(e=>`<div class="row" style="flex-wrap:nowrap;margin:4px 0"><span style="flex:1">◆ ${esc(e.t)}</span><button onclick="delEv('${e.id}')" aria-label="מחיקה">✕</button></div>`).join("")||""}${!its.t.length&&!its.e.length?`<div style="opacity:.65;font-size:13px">אין פריטים ביום הזה</div>`:""}<div class="row" style="flex-wrap:nowrap;margin:8px 0"><input id="evn" placeholder="אירוע חדש"><button onclick="addEv()">הוספה</button></div><label style="font-size:13px">הערות ליום<textarea rows="3" onchange="nt()[CS]=this.value;save()">${esc(nt()[CS]||"")}</textarea></label></div>`:"";
+ return`<div class="pl" data-f="${font}" style="${vars}">${c.img?`<div class="pli" style="background-image:url('${c.img}');background-position:center ${c.pos};opacity:${c.op}"></div>`:""}${decoS(deco)}<div class="ph"><button class="noprint" ${live?`onclick="mv(-1)"`:"disabled"} aria-label="חודש קודם">›</button><h2 class="pt">${new Date(y,m,1).toLocaleDateString("he-IL",{month:"long",year:"numeric"})}</h2><button class="noprint" ${live?`onclick="mv(1)"`:"disabled"} aria-label="חודש הבא">‹</button></div><div class="plw${c.side?" sd":""}"><div><div class="pg" role="grid">${["א","ב","ג","ד","ה","ו","ש"].map(x=>`<div class="wd">${x}</div>`).join("")}${cells}</div>${detail}</div>${c.side?`<aside><div class="mg">${mini}</div><div style="margin-top:12px">${goals}</div></aside>`:""}</div></div>`}
+function selD(d){CS=d;render()}
+function mv(n){const d=n==0?new Date():new Date(CM.y,CM.m+n,1);CM={y:d.getFullYear(),m:d.getMonth()};CS=fd(d);MA=n;render()}
+function dragT(e,id){e.dataTransfer.setData("text/plain",id)}
+function dropT(e,d){e.preventDefault();setDue(e.dataTransfer.getData("text/plain"),d)}
+function setDue(id,v){const r=findT(id);if(r&&v){r.t.due=v;save();render()}}
+function addEv(){const v=$("evn").value.trim();if(!v)return;(ev()[CS]=ev()[CS]||[]).push({id:uid(),t:v});save();render()}
+function delEv(id){ev()[CS]=(ev()[CS]||[]).filter(e=>e.id!=id);save();render()}
+function addMG(){const v=$("mgn").value.trim();if(!v)return;(mg()[ymK()]=mg()[ymK()]||[]).push({id:uid(),t:v,done:false});save();render()}
+function togMG(id){const g=(mg()[ymK()]||[]).find(x=>x.id==id);if(g){g.done=!g.done;save();render()}}
+function delMG(id){mg()[ymK()]=(mg()[ymK()]||[]).filter(x=>x.id!=id);save();render()}
+V.cal=()=>{const un=allTasks().filter(t=>!t.done&&!(t.due||t.g.deadline));
+ return`<div class="row sp noprint"><h1>יומן חודשי</h1><div class="row"><button class="p" onclick="openStudio()">עיצוב היומן</button><button onclick="mv(0)">היום</button><button onclick="window.print()">הדפסה</button></div></div>${planner(cfg(ymK()),true)}
+ <div class="card noprint"><b>ממתינות לשיבוץ (${un.length})</b><div class="mut">גררו משימה אל יום בלוח, או בחרו תאריך בשדה.</div>${un.slice(0,8).map(t=>`<div class="row sp task" draggable="true" ondragstart="dragT(event,'${t.id}')"><span>${esc(t.t)}</span><input type="date" style="width:auto" onchange="setDue('${t.id}',this.value)" aria-label="תאריך"></div>`).join("")||`<div class="mut">אין</div>`}</div>`};
+// design studio
+function openStudio(){PD=JSON.parse(JSON.stringify(cfg(ymK())));PD.scope=(S.plScope)||"all";studio()}
+function refreshPv(){const k=cols(PD);$("pvw").innerHTML=planner(PD,false);$("tcs").innerHTML=tcs()}
+const tcs=()=>Object.entries(THEMES).map(([id,t])=>`<button class="${PD.theme==id?"on":""}" onclick="pickT('${id}')"><span style="display:inline-flex;gap:2px;margin-inline-end:6px;vertical-align:middle">${[t.c.bg,t.c.line,t.c.ac].map(x=>`<i style="width:12px;height:12px;border-radius:50%;background:${x};border:1px solid #8886"></i>`).join("")}</span>${t.n}</button>`).join("");
+function pickT(id){PD.theme=id;PD.cust={};PD.font=null;PD.deco=null;refreshPv()}
+function setP(k,v){PD[k]=v;refreshPv()}
+function msg(t){$("pw").textContent=t}
+function setC(k,v,el){const n=Object.assign({},cols(PD),{[k]:v});if(!okC(n)){if(el)el.value=cols(PD)[k];return msg("הצבע לא נבחר: הטקסט או קווי הרשת יהיו קשים לקריאה")}msg("");PD.cust=Object.assign({},PD.cust,{[k]:v});refreshPv()}
+function bgPre(i){const b=BGS[i],n={bg:b[1],cell:b[2],line:b[3],tx:b[4]};if(!okC(Object.assign({},cols(PD),n)))return msg("השילוב עם צבע ההדגשה הנוכחי קשה לקריאה. בחרו הדגשה אחרת.");msg("");PD.cust=Object.assign({},PD.cust,n);refreshPv()}
+function readImg(i){const f=i.files[0];if(!f)return;if(!/^image\/(png|jpe?g|webp)$/.test(f.type))return msg("בחרו תמונה מסוג PNG, JPG או WebP");if(f.size>8e6)return msg("התמונה גדולה מדי (מעל 8MB)");
+ const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,1000/Math.max(im.width,im.height)),cv=document.createElement("canvas");cv.width=im.width*s;cv.height=im.height*s;cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);PD.img=cv.toDataURL("image/jpeg",.7);msg("");refreshPv()};im.onerror=()=>msg("לא ניתן לקרוא את התמונה");im.src=r.result};r.readAsDataURL(f)}
+function applyP(){const{scope,...rest}=PD;if(!okC(cols(rest)))return msg("העיצוב אינו קריא מספיק");S.plScope=scope;try{if(scope=="all"){S.pl=rest;delete plm()[ymK()]}else plm()[ymK()]=rest}catch(e){}save();close_()}
+function restoreP(){PD=Object.assign(JSON.parse(JSON.stringify(PLD)),{scope:PD.scope});studio()}
+function studio(){const o=(v,l,cur)=>`<option value="${v}" ${String(cur)==String(v)?"selected":""}>${l}</option>`,th=THEMES[PD.theme],k=cols(PD),L=(t,id,key)=>`<label>${t}<input type="color" value="${k[key]}" onchange="setC('${key}',this.value,this)"></label>`;
+ show(`<main style="max-width:980px"><h1>עיצוב היומן</h1><div class="mut">בחרו עיצוב וראו אותו על היומן שלכם. המשימות והאירועים לא משתנים.</div><div class="row chips" id="tcs" style="margin:10px 0">${tcs()}</div>
+ <div id="pw" role="status" style="color:var(--wr);min-height:20px"></div><div id="pvw" style="pointer-events:none;zoom:.85">${planner(PD,false)}</div>
+ <details class="card"><summary><b>התאמה אישית</b></summary>
+ <h3 style="margin-top:10px">גוון ראשי</h3><div class="row">${PALS.map(p=>`<button onclick="setC('ac','${p[1]}')"><i style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${p[1]};margin-inline-end:6px"></i>${p[0]}</button>`).join("")}</div>
+ <h3 style="margin-top:10px">רקע</h3><div class="row">${BGS.map((b,i)=>`<button onclick="bgPre(${i})">${b[0]}</button>`).join("")}</div>
+ <div class="row" style="margin-top:10px"><label>סגנון כותרת<select onchange="setP('font',this.value)">${o("sans","רגיל",PD.font||th.f)}${o("serif","קלאסי",PD.font||th.f)}</select></label><label>קישוטים<select onchange="setP('deco',this.value)">${o("none","ללא",PD.deco==null?th.d:PD.deco)}${o("floral","פרחים",PD.deco==null?th.d:PD.deco)}${o("corner","פינות",PD.deco==null?th.d:PD.deco)}</select></label><label>צפיפות<select onchange="setP('dens',this.value)">${o("cozy","מרווחת",PD.dens)}${o("compact","צפופה",PD.dens)}</select></label></div>
+ <label class="row"><input type="checkbox" style="width:20px;flex:none" ${PD.side?"checked":""} onchange="setP('side',this.checked)">הצגת הפאנל הצדדי</label><label class="row"><input type="checkbox" style="width:20px;flex:none" ${PD.done?"checked":""} onchange="setP('done',this.checked)">הצגת משימות שהושלמו</label>
+ <details><summary class="mut">צבעים מתקדמים</summary><div class="row" style="margin-top:6px">${L("רקע","","bg")}${L("ימים","","cell")}${L("קווי רשת","","line")}${L("טקסט","","tx")}${L("הדגשה","","ac")}</div></details>
+ <h3 style="margin-top:10px">תמונת רקע</h3><input type="file" accept="image/png,image/jpeg,image/webp" onchange="readImg(this)"><div class="row"><label>מיקום<select onchange="setP('pos',this.value)">${o("top","למעלה",PD.pos)}${o("center","מרכז",PD.pos)}${o("bottom","למטה",PD.pos)}</select></label><label>שקיפות<input type="range" min="0.05" max="0.35" step="0.05" value="${PD.op}" oninput="setP('op',+this.value)"></label><button onclick="PD.img='';refreshPv()">הסרת תמונה</button></div><div class="mut">התמונה מוחלשת כדי לשמור על קריאות ולא חוסמת לחיצות. היא נשמרת במכשיר זה בלבד.</div></details>
+ <div class="card"><b>היכן להחיל?</b><label class="row"><input type="radio" name="sc" style="width:20px;flex:none" ${PD.scope=="all"?"checked":""} onchange="PD.scope='all'">על כל החודשים</label><label class="row"><input type="radio" name="sc" style="width:20px;flex:none" ${PD.scope=="view"?"checked":""} onchange="PD.scope='view'">רק על החודש המוצג</label></div>
+ <div class="row"><button class="p" onclick="applyP()">החלת העיצוב</button><button onclick="close_()">ביטול</button><button onclick="restoreP()">שחזור עיצוב ברירת מחדל</button></div></main>`)}
+// ---- home dashboard ----
+let HP="day",HSel=null,HM=false,NT={mode:"m",prop:null};
+const ld=(n=0)=>{const d=new Date();d.setDate(d.getDate()+n);return fd(d)};
+const lbl=d=>d==ld(0)?"היום":d==ld(1)?"מחר":new Date(d+"T12:00:00").toLocaleDateString("he-IL",{day:"numeric",month:"numeric"});
+const PRL={3:"גבוהה",2:"רגילה",1:"נמוכה"},dueOf=t=>t.due||t.g.deadline||"";
+function series(){const L=S.log.filter(l=>l.type=="task"),n=new Date(),cnt=(a,b)=>L.filter(l=>l.d>=a&&l.d<=b).length,out=[];let cmp;
+ if(HP=="day"){for(let i=13;i>=0;i--){const d=new Date(n.getFullYear(),n.getMonth(),n.getDate()-i),k=fd(d);out.push({l:d.getDate(),v:cnt(k,k),tip:d.toLocaleDateString("he-IL",{weekday:"long",day:"numeric",month:"numeric"})})}
+  cmp=[out.slice(7).reduce((s,x)=>s+x.v,0),out.slice(0,7).reduce((s,x)=>s+x.v,0),"7 הימים האחרונים לעומת 7 הימים שלפניהם"]}
+ else if(HP=="week"){for(let i=7;i>=0;i--){const s=new Date(n.getFullYear(),n.getMonth(),n.getDate()-n.getDay()-7*i),e=new Date(s.getFullYear(),s.getMonth(),s.getDate()+6);out.push({l:s.getDate()+"/"+(s.getMonth()+1),v:cnt(fd(s),fd(e)),tip:`שבוע שמתחיל ב־${s.toLocaleDateString("he-IL",{day:"numeric",month:"numeric"})}`})}
+  cmp=[out[7].v,out[6].v,"השבוע לעומת השבוע שעבר"]}
+ else{for(let i=5;i>=0;i--){const s=new Date(n.getFullYear(),n.getMonth()-i,1),e=new Date(s.getFullYear(),s.getMonth()+1,0);out.push({l:s.toLocaleDateString("he-IL",{month:"short"}),v:cnt(fd(s),fd(e)),tip:s.toLocaleDateString("he-IL",{month:"long",year:"numeric"})})}
+  cmp=[out[5].v,out[4].v,"החודש לעומת החודש שעבר"]}
+ return{out,cmp,total:out.reduce((s,x)=>s+x.v,0)}}
+function actVis(a){let s="";const C="var(--ac)",T="var(--ink)";
+ if(a.id=="a9"){for(let i=0;i<6;i++)s+=`<line x1="${50+i*12}" y1="12" x2="${50+i*12}" y2="80" stroke="${T}" stroke-width="1.2"/>`;for(let f=0;f<=4;f++)s+=`<line x1="50" y1="${12+f*17}" x2="110" y2="${12+f*17}" stroke="${T}" stroke-width="${f?1:3}"/>`;[[2,2],[3,2],[4,1]].forEach(([i,f])=>s+=`<circle cx="${50+i*12}" cy="${12+f*17-8}" r="5" fill="${C}"/>`)}
+ else if(a.id=="a10"){for(let i=0;i<7;i++)s+=`<rect x="${20+i*17}" y="14" width="17" height="62" fill="${[0,2,4].includes(i)?C:"#fff"}" stroke="${T}"/>`;[0,1,3,4,5].forEach(i=>s+=`<rect x="${20+(i+1)*17-5}" y="14" width="10" height="36" fill="${T}"/>`)}
+ else if(a.id=="a6")s=[["94.2",0,C],["56.5",-94.2,"#E0A33A"],["37.7",-150.7,"#8EA2C0"]].map(([d,o,c])=>`<circle cx="80" cy="45" r="30" fill="none" stroke="${c}" stroke-width="16" stroke-dasharray="${d} 188.5" stroke-dashoffset="${o}" transform="rotate(-90 80 45)"/>`).join("");
+ else if(a.id=="a3")s=`<text x="80" y="52" text-anchor="middle" font-size="16" font-weight="700" fill="${T}">2 · 6 · 12 · 20 · 30 · ?</text>`;
+ else if(a.id=="a2")s=`<rect x="40" y="38" width="64" height="12" rx="5" fill="${C}" transform="rotate(-25 72 44)"/><circle cx="118" cy="62" r="14" fill="#E0A33A"/>`;
+ else if(a.cat=="שפות")s=`<rect x="40" y="14" width="80" height="48" rx="12" fill="${T}"/><path d="M60 62l-6 16 20-16z" fill="${T}"/><text x="80" y="46" text-anchor="middle" font-size="20" font-weight="700" fill="var(--bg)">Aa</text>`;
+ else if(a.id=="a1")s=`<text x="80" y="56" text-anchor="middle" font-size="34" fill="${C}">♥ ♥ ♥</text>`;
+ else if(a.id=="a8")s=[[60,40],[80,52],[100,40]].map(([x,y])=>`<polygon points="${[0,1,2,3,4,5].map(i=>`${x+16*Math.cos(Math.PI/3*i)},${y+16*Math.sin(Math.PI/3*i)}`).join(" ")}" fill="#E0A33A" stroke="${T}"/>`).join("");
+ else s=`<circle cx="80" cy="36" r="20" fill="#E0A33A"/><rect x="70" y="58" width="20" height="10" rx="3" fill="${T}"/>`;
+ return`<div class="vis"><svg viewBox="0 0 160 90" width="100%" height="92" role="img" aria-hidden="true">${s}</svg></div>`}
+const adesc=a=>((a.lesson?a.lesson[0].text:a.steps[0]||"").slice(0,95))+"…";
+function openG(id){tab="goals";sub=id;render()}
+function openD(d){const x=new Date(d+"T12:00:00");CM={y:x.getFullYear(),m:x.getMonth()};CS=d;tab="cal";sub=null;render()}
+function pT(id){const r=findT(id);if(r){r.t.due=ld(1);r.t.post++;save();render()}}
+function setHP(p){HP=p;HSel=null;render()}
+V.home=()=>{
+ const n=nextAction(),open=allTasks().filter(t=>!t.done),td=ld(0),L=S.log.filter(l=>l.type=="task"),now=new Date(),
+  wk=fd(new Date(now.getFullYear(),now.getMonth(),now.getDate()-now.getDay())),mo=fd(new Date(now.getFullYear(),now.getMonth(),1)),
+  ex=t=>!(n&&t.id==n.t.id),todayT=open.filter(t=>dueOf(t)&&dueOf(t)<=td&&ex(t)).sort((a,b)=>b.prio-a.prio).slice(0,5),
+  sug=todayT.length?[]:open.filter(ex).sort((a,b)=>b.prio-a.prio).slice(0,3),dn=L.filter(l=>l.d==td).length,sched=open.filter(t=>dueOf(t)&&dueOf(t)<=td).length,
+  gA=S.goals.filter(g=>prog(g)<100||!g.ms.length).sort((a,b)=>(a.deadline||"9")>(b.deadline||"9")?1:-1).slice(0,3),
+  msDone=S.goals.reduce((a,g)=>a+g.ms.filter(m=>m.tasks.length&&m.tasks.every(t=>t.done)).length,0),
+  se=series(),mx=Math.max(1,...se.out.map(x=>x.v)),sel=HSel!=null&&se.out[HSel]?se.out[HSel]:null;
+ const tl=(v,l,f)=>`<button class="tile" onclick="${f}"><b>${v}</b><span>${l}</span></button>`;
+ const tr=(t,sg)=>`<div class="task"><input type="checkbox" aria-label="סימון משימה" onchange="toggle('${t.id}')"><div style="flex:1"><div class="tt">${esc(t.t)}</div><div class="mut">${t.min} דק׳ · ${esc(t.g.title)} · ${PRL[t.prio]||"רגילה"}${dueOf(t)?` · ${lbl(dueOf(t))}`:""}</div>${attChip(t)}<div class="row" style="margin-top:6px;gap:4px"><button class="sm" onclick="focus('${t.id}')">מיקוד</button><button class="sm" onclick="editT('${t.id}')">עריכה</button><button class="sm" onclick="pT('${t.id}')">דחייה למחר</button><button class="sm" onclick="splitTask('${t.id}')">פירוק</button></div></div></div>`;
+ rec=recs({max:+S.avail}).map(x=>Object.assign(x.a,{})),shown=rec.slice(0,HM?6:3);
+ const up=[...S.goals.filter(g=>g.deadline&&g.deadline>=td).map(g=>({d:g.deadline,t:`יעד: ${g.title}`})),...Object.entries(ev()).flatMap(([d,l])=>d>=td?l.map(e=>({d,t:`◆ ${e.t}`})):[]),...open.filter(t=>t.due&&t.due>td&&t.due<=ld(7)).map(t=>({d:t.due,t:t.t}))].sort((a,b)=>a.d>b.d?1:-1).slice(0,6);
+ return`<div class="hm"><div class="row sp" style="align-items:flex-start"><div><h1 style="font-size:30px">${hello()}${S.name?`, ${esc(S.name)}`:""}!</h1><div class="mut">${now.toLocaleDateString("he-IL",{weekday:"long",day:"numeric",month:"long"})}</div><p style="margin:6px 0">${open.length||dn?`${sched?`${sched} משימות להיום או באיחור`:"אין משימות להיום"}${dn?` · הושלמו היום ${dn}`:""}`:"עוד אין משימות. צרו משימה או יעד והלוח יתמלא."}</p></div><div class="row"><button class="p big2" onclick="newTask('m')">＋ משימה חדשה</button><button onclick="cap()">רעיון מהיר</button></div></div>
+ ${orbCard()}<div class="stats">${tl(L.filter(l=>l.d>=wk).length,"הושלמו השבוע","go('prog')")}${tl(L.filter(l=>l.d>=mo).length,"הושלמו החודש","go('prog')")}${tl(S.goals.filter(g=>prog(g)<100).length,"יעדים פעילים","go('goals')")}${tl(msDone,"אבני דרך שהושלמו","go('goals')")}${tl(L.filter(l=>l.act).length,"מפגשי מיקוד","go('prog')")}${tl(S.dc.length,"פעילויות למידה","go('disc')")}</div>
+ <div class="g2"><section class="card"><div class="row sp"><h2 style="margin:0">ההתקדמות שלי</h2><div class="row chips">${[["day","יומי"],["week","שבועי"],["month","חודשי"]].map(([k,l])=>`<button class="sm ${HP==k?"on":""}" onclick="setHP('${k}')">${l}</button>`).join("")}</div></div>
+ ${L.length?`<div class="cols2" role="group" aria-label="משימות שהושלמו">${se.out.map((x,i)=>`<button class="cb${HSel==i?" on":""}" onclick="HSel=${i};render()" aria-label="${esc(x.tip)}: ${x.v} משימות" title="${esc(x.tip)}: ${x.v}"><i style="height:${Math.max(3,x.v/mx*100)}%"></i><small>${x.v||""}</small><em>${x.l}</em></button>`).join("")}</div><div class="mut" style="min-height:22px">${sel?`${esc(sel.tip)}: ${sel.v} משימות`:`סה״כ בתקופה: ${se.total} משימות. לחצו על עמודה לפרטים.`}</div>${se.cmp[1]>0?`<div class="mut">${se.cmp[0]>se.cmp[1]?"עלייה":se.cmp[0]<se.cmp[1]?"ירידה":"ללא שינוי"} במשימות שהושלמו: ${se.cmp[0]} לעומת ${se.cmp[1]} (${se.cmp[2]})</div>`:""}`:`<div class="empty">עוד אין נתוני התקדמות. סיימו משימה אחת והגרף יתחיל להתמלא.<div><button class="p" onclick="newTask('m')" style="margin-top:8px">יצירת משימה ראשונה</button></div></div>`}</section>
+ <section>${n?`<div class="hero" style="margin:8px 0"><div class="mut">מה לעשות עכשיו?</div><div class="row" style="margin:8px 0"><label class="mut">זמן פנוי <select style="width:auto;display:inline;background:transparent;color:inherit" onchange="S.avail=+this.value;S.skip={};save();render()">${[10,20,30,45,60].map(v=>`<option ${v==S.avail?"selected":""} value="${v}" style="color:#000">${v} דק׳</option>`).join("")}</select></label><label class="mut">אנרגיה <select style="width:auto;display:inline;background:transparent;color:inherit" onchange="S.energy=this.value;save();render()">${[["high","גבוהה"],["normal","רגילה"],["low","נמוכה"]].map(([v,l])=>`<option style="color:#000" value="${v}" ${S.energy==v?"selected":""}>${l}</option>`).join("")}</select></label></div><h2 style="margin:6px 0">${esc(n.t.t)}</h2><div class="mut">${n.t.min} דק׳ · ${esc(n.t.g.title)}</div>${attChip(n.t)}<ul style="padding-inline-start:18px;margin:8px 0">${n.why.map(w=>`<li>${esc(w)}</li>`).join("")}</ul><div class="row"><button class="p" onclick="focus('${n.t.id}')">התחלה</button><button onclick="skipT('${n.t.id}',0)">המלצה אחרת</button><button onclick="skipT('${n.t.id}',1)">אין לי זמן</button><button onclick="skipT('${n.t.id}',2)">דחייה</button></div></div>`:`<div class="hero" style="margin:8px 0"><div class="mut">מה לעשות עכשיו?</div><p>אין משימות פתוחות. אפשר לנוח, או ללמוד משהו קטן.</p><div class="row"><button class="p" onclick="document.getElementById('dsc').scrollIntoView({behavior:'smooth'})">לרעיונות ללמידה</button></div></div>`}<button onclick="blocked()" style="width:100%">אני לא יודע/ת איפה להתחיל</button></section></div>
+ <div class="g2"><section><h2>המשימות שלי היום</h2><div class="card">${todayT.length?todayT.map(t=>tr(t)).join(""):sug.length?`<div class="mut">אין משימות מתוזמנות להיום. אלה הצעות מהמשימות הפתוחות:</div>`+sug.map(t=>tr(t)).join(""):`<div class="empty">${n?"המשימה המומלצת למעלה היא היחידה שנשארה.":"אין משימות פתוחות."}</div>`}<div style="margin-top:8px"><a href="#" onclick="go('goals');return false">לכל המשימות והיעדים</a></div></div>${S.inbox.length?`<div class="card"><b>תיבת קלט (${S.inbox.length})</b>${S.inbox.map(i=>`<div class="row sp task"><span>${esc(i.text)}</span><span class="row"><button class="sm" onclick="inbToTask('${i.id}')">למשימה</button><button class="sm" onclick="inbDel('${i.id}')" aria-label="מחיקה">✕</button></span></div>`).join("")}</div>`:""}</section>
+ <section><div class="row sp"><h2>המטרות שלי</h2><a href="#" onclick="go('goals');return false">הכול</a></div>${gA.length?gA.map(g=>{const nm=g.ms.find(m=>m.tasks.some(t=>!t.done)),dm=g.ms.filter(m=>m.tasks.length&&m.tasks.every(t=>t.done)).length,ts=g.ms.flatMap(m=>m.tasks);return`<div class="card" style="cursor:pointer" onclick="openG('${g.id}')"><div class="row sp" style="flex-wrap:nowrap"><h3>${esc(g.title)}</h3>${ring(prog(g))}</div><div class="mut">${ts.filter(t=>t.done).length} מתוך ${ts.length} משימות · ${dm} מתוך ${g.ms.length} אבני דרך</div><div class="mut">${nm?`הבא: ${esc(nm.t)}`:"כל אבני הדרך הושלמו"}${g.deadline?` · יעד ${lbl(g.deadline)}`:""}</div></div>`}).join("")+`<div class="mut">אחוז ההתקדמות = משימות שהושלמו חלקי כל המשימות ביעד.</div>`:`<div class="card empty">אין יעדים פעילים. <button class="p" onclick="go('goals');sub='new';render()">יעד חדש</button></div>`}</section></div>
+ <section id="dsc" style="margin-top:8px"><h2 style="margin-bottom:0">מה אפשר ללמוד היום?</h2><div class="mut">נצלו כמה דקות פנויות כדי ללמוד משהו חדש.</div><div class="row chips" style="margin:8px 0">${[5,10,20,45].map(v=>`<button class="sm ${S.avail==v?"on":""}" onclick="S.avail=${v};save();render()">${v} דק׳</button>`).join("")}<button class="p sm" onclick="openSurprise()">הפתיעו אותי</button><button class="sm" onclick="go('disc')">כל הפעילויות</button></div>
+ ${shown.length?`<div class="dg">${shown.map(a=>`<div class="dcd">${actVis(a)}<div class="dtx"><div class="row sp"><span class="tag">${esc(a.cat)}</span><span class="mut">${a.min} דק׳</span></div><h3 style="margin:6px 0 2px">${esc(a.title)}</h3><p class="mut" style="margin:0 0 8px">${esc(adesc(a))}</p><button class="p" onclick="openAct('${a.id}')">התחלה</button></div></div>`).join("")}</div>${rec.length>shown.length?`<button style="margin-top:8px" onclick="HM=true;render()">עוד המלצות</button>`:HM&&rec.length>3?`<button style="margin-top:8px" onclick="HM=false;render()">פחות</button>`:""}`:`<div class="card empty">אין פעילות מתאימה לזמן הזה. נסו משך אחר או “הפתיעו אותי”.</div>`}</section>
+ <section><h2>בקרוב</h2><div class="card">${up.length?up.map(u=>`<div class="row sp task" style="cursor:pointer" role="button" tabindex="0" onclick="openD('${u.d}')" onkeydown="if(event.key=='Enter')openD('${u.d}')"><span>${esc(u.t)}</span><span class="tag w">${lbl(u.d)}</span></div>`).join(""):`<div class="empty">אין מועדים קרובים. הוסיפו תאריך יעד ליעד או אירוע ביומן.</div>`}</div></section></div><button class="fab p noprint" onclick="newTask('m')" aria-label="משימה חדשה">＋ משימה</button>`};
+// task creation / editing
+function addTaskTo(gid,o){let g=S.goals.find(x=>x.id==gid);if(!g){g=S.goals.find(x=>x.title=="משימות כלליות");if(!g){g={id:uid(),title:"משימות כלליות",cat:"אישי",deadline:"",ms:[],src:[]};S.goals.push(g)}}
+ if(!g.ms.length)g.ms.push({id:uid(),t:"שונות",tasks:[]});const nt0={id:uid(),t:o.t,min:o.min,desc:o.desc||"",cond:"המשימה בוצעה",done:false,prio:o.prio||2,post:0,due:o.due||"",rem:o.rem||"",att:o.att||[]};g.ms[0].tasks.push(nt0);return nt0}
+function newTask(m){NT.mode=m||"m";ntShow()}
+function ntShow(){const gs=`<option value="">ללא יעד (משימות כלליות)</option>`+S.goals.map(g=>`<option value="${g.id}">${esc(g.title)}</option>`).join(""),p=NT.prop;
+ show(`<main><h1>משימה חדשה</h1><div class="row chips"><button class="${NT.mode=="m"?"on":""}" onclick="NT.mode='m';ntShow()">ידנית</button><button class="${NT.mode=="a"?"on":""}" onclick="NT.mode='a';ntShow()">תיאור חופשי</button></div>
+ ${NT.mode=="m"?`<label>כותרת<input id="nt_t"></label><label>תיאור (אופציונלי)<textarea id="nt_d" rows="2"></textarea></label><label>יעד<select id="nt_g">${gs}</select></label><div class="row"><label style="flex:1">תאריך יעד<input id="nt_dl" type="date"></label><label style="flex:1">משך בדקות<input id="nt_m" type="number" min="5" max="480" value="20"></label></div><div class="row"><label style="flex:1">עדיפות<select id="nt_p"><option value="3">גבוהה</option><option value="2" selected>רגילה</option><option value="1">נמוכה</option></select></label><label style="flex:1">תזכורת (שעה)<input id="nt_r" type="time"></label></div><div class="mut">שעת התזכורת נשמרת עם המשימה. התראות בפועל עדיין לא מחוברות.</div>${attBox(NT.pf||(NT.pf=[]))}<div id="nt_e" style="color:var(--wr)"></div><div class="row" style="margin-top:8px"><button class="p" onclick="ntSave()">שמירה</button><button onclick="ntCancel()">ביטול</button></div>`
+ :`<p class="mut">תארו במילים שלכם, למשל: “להכין מצגת עד יום חמישי, 60 דקות”. ההצעה נוצרת לפי כללים פשוטים (זיהוי תאריך ומשך), בלי AI, ואתם מאשרים לפני שמירה.</p><textarea id="nt_nl" rows="3">${p?esc(p.raw):""}</textarea><button class="p" onclick="ntSuggest()">הציעו</button>
+ ${p?`<div class="card"><label>כותרת<input id="nt_t" value="${esc(p.t)}"></label><div class="row"><label style="flex:1">תאריך יעד<input id="nt_dl" type="date" value="${p.due}"></label><label style="flex:1">משך כולל<input id="nt_m" type="number" value="${p.min}"></label></div><label>יעד<select id="nt_g">${gs}</select></label><b>שלבים מוצעים</b>${p.steps.map((s,i)=>`<label class="row"><input type="checkbox" id="ns${i}" checked style="width:20px;flex:none">${esc(s.t)} (${s.min} דק׳)</label>`).join("")}<div id="nt_e" style="color:var(--wr)"></div><div class="row" style="margin-top:8px"><button class="p" onclick="ntSave(1)">שמירה כמשימה אחת</button><button class="p" onclick="ntSave(2)">שמירה כשלבים שנבחרו</button></div></div>`:""}<button onclick="close_()">ביטול</button>`}</main>`)}
+function ntSuggest(){const raw=$("nt_nl").value.trim();if(!raw)return;let min=30,due="";
+ const h=raw.match(/(\d+)\s*שעות?/),m=raw.match(/(\d+)\s*דק/);if(m)min=+m[1];else if(h)min=+h[1]*60;
+ const D=["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"],w=raw.match(/(?:עד|ביום)\s*(?:יום\s*)?(ראשון|שני|שלישי|רביעי|חמישי|שישי|שבת)/),dm=raw.match(/(\d{1,2})[./](\d{1,2})(?:[./](\d{4}))?/);
+ if(/מחרתיים/.test(raw))due=ld(2);else if(/מחר/.test(raw))due=ld(1);else if(/היום/.test(raw))due=ld(0);
+ else if(w){const t=D.indexOf(w[1]),c=new Date().getDay();due=ld((t-c+7)%7||7)}else if(dm){const y=dm[3]||new Date().getFullYear();due=`${y}-${dm[2].padStart(2,"0")}-${dm[1].padStart(2,"0")}`}
+ const t=raw.replace(/^(אני\s+)?(צריכ?ה?|רוצה)\s+/,"").replace(/[,.]?\s*\d+\s*(שעות?|דק\S*)/,"").trim().slice(0,120),a=Math.max(5,Math.round(min*.25/5)*5),b=Math.max(5,Math.round(min*.5/5)*5);
+ NT.prop={raw,t,min,due,steps:[{t:`הכנת חומרים והתחלה: ${t}`,min:a},{t:`ביצוע החלק המרכזי: ${t}`,min:b},{t:`בדיקה וסיום: ${t}`,min:Math.max(5,min-a-b)}]};ntShow()}
+function ntSave(mode){const t=$("nt_t").value.trim(),e=$("nt_e"),min=+$("nt_m").value||20,due=$("nt_dl").value,gid=$("nt_g").value;
+ if(t.length<2){e.textContent="כתבו כותרת (לפחות 2 תווים)";return}if(min<5||min>480){e.textContent="משך בין 5 ל־480 דקות";return}
+ if(mode==2&&NT.prop){let f0=null;NT.prop.steps.forEach((s,i)=>{if($("ns"+i).checked){const x=addTaskTo(gid,{t:s.t,min:s.min,due});f0=f0||x}});if(NT.pf&&NT.pf.length){if(f0)f0.att=NT.pf;else fclean({att:NT.pf})}}
+ else addTaskTo(gid,{t,min,due,desc:$("nt_d")?$("nt_d").value:"",prio:$("nt_p")?+$("nt_p").value:2,rem:$("nt_r")?$("nt_r").value:"",att:NT.pf||[]});
+ NT={mode:"m",prop:null,pf:[]};save();close_()}
+function editT(id){const r=findT(id);if(!r)return;const t=r.t;show(`<main><h1>עריכת משימה</h1><label>כותרת<input id="et_t" value="${esc(t.t)}"></label><div class="row"><label style="flex:1">תאריך<input id="et_d" type="date" value="${t.due||""}"></label><label style="flex:1">דקות<input id="et_m" type="number" value="${t.min}"></label></div><label>עדיפות<select id="et_p">${[3,2,1].map(p=>`<option value="${p}" ${t.prio==p?"selected":""}>${PRL[p]}</option>`).join("")}</select></label>${(()=>{const b=attBox(t.att||(t.att=[]));AT.tid=id;return b})()}<div class="row"><button class="p" onclick="saveE('${id}')">שמירה</button><button onclick="close_()">ביטול</button></div></main>`)}
+function saveE(id){const r=findT(id),v=$("et_t").value.trim(),m=+$("et_m").value;if(!r||v.length<2||m<5)return;Object.assign(r.t,{t:v,min:m,due:$("et_d").value,prio:+$("et_p").value});save();close_()}
+// ---- swipe navigation (reusable) ----
+const TABS=["home","goals","cal","disc","prog"],SCR={};let MA=0,SW=null,AD=null;
+const rm=()=>window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+const swOn=()=>S.swipe===undefined?("ontouchstart" in window||(navigator.maxTouchPoints||0)>0):!!S.swipe;
+function hScroller(el){for(;el&&el!==document.body;el=el.parentElement){if(el.scrollWidth>el.clientWidth+1){const o=getComputedStyle(el).overflowX;if(o=="auto"||o=="scroll")return true}}return false}
+const BLK="input,textarea,select,[contenteditable],[draggable=true],.cols2,.noswipe,[role=slider]";
+function slide(pt){if(rm()){AD=null;return}const d=AD!=null?(AD>0?-44:44):(TABS.indexOf(tab)>TABS.indexOf(pt)?-44:44);AD=null;$("app").animate([{transform:`translateX(${d}px)`,opacity:0},{transform:"none",opacity:1}],{duration:220,easing:"cubic-bezier(.2,.8,.2,1)"})}
+function monthAnim(){const g=document.querySelector(".pg"),n=MA;MA=0;if(g&&n&&!rm())g.animate([{transform:`translateX(${n>0?-36:36}px)`,opacity:.3},{transform:"none",opacity:1}],{duration:200,easing:"ease-out"})}
+function navKey(e,k){const i=TABS.indexOf(k);let j=e.key=="ArrowLeft"?i+1:e.key=="ArrowRight"?i-1:-1;if(j<0||j>=TABS.length)return;e.preventDefault();go(TABS[j]);$("nav").children[j].focus()}
+document.addEventListener("touchstart",e=>{SW=null;if(e.touches.length!=1||ov||!swOn()||(window.visualViewport&&visualViewport.scale>1.01))return;const t=e.touches[0],el=e.target;
+ if(!el.closest||el.closest(BLK)||t.clientX<24||t.clientX>innerWidth-24||hScroller(el))return;
+ SW={x:t.clientX,y:t.clientY,t:Date.now(),cal:!!el.closest(".pl"),lock:null}},{passive:true});
+document.addEventListener("touchmove",e=>{if(!SW)return;const t=e.touches[0],dx=t.clientX-SW.x,dy=t.clientY-SW.y;
+ if(SW.lock===null&&(Math.abs(dx)>10||Math.abs(dy)>10))SW.lock=Math.abs(dx)>Math.abs(dy)*1.8?"h":"v";
+ if(SW.lock=="v"){SW=null;return}
+ if(SW.lock=="h"&&!SW.cal&&!rm())$("app").style.transform=`translateX(${Math.max(-36,Math.min(36,dx*.25))}px)`},{passive:true});
+document.addEventListener("touchend",e=>{if(!SW)return;const s=SW;SW=null;$("app").style.transform="";if(s.lock!="h")return;
+ const dx=e.changedTouches[0].clientX-s.x;if(Math.abs(dx)<60||Date.now()-s.t>900)return;
+ if(s.cal)return mv(dx>0?1:-1);
+ const nx=S.swInv?dx<0:dx>0,j=TABS.indexOf(tab)+(nx?1:-1);if(j<0||j>=TABS.length)return;AD=dx;tab=TABS[j];sub=null;render()});
+document.addEventListener("touchcancel",()=>{SW=null;$("app").style.transform=""});
+// ---- Discovery 2.0 ----
+const GRP={creative:["🎨","יצירה ו־DIY"],cooking:["🍳","בישול"],photo:["📸","צילום בנייד"],music:["🎸","מוזיקה"],money:["💰","כסף ועסקים"],games:["🧠","משחקי חשיבה"],knowledge:["🌍","ידע וגילוי"],life:["🧰","כישורי חיים"],outdoor:["🚶","בחוץ וחברתי"]};
+const OLDG={"ידע":"knowledge","אתגר מחשבה":"games","שפות":"knowledge","מיומנות":"music","כישורי חיים":"money","יצירתיות":"creative"};
+const KIND_G={creative:"creative",cooking:"practical",photo:"creative",music:"challenge",money:"edu",games:"challenge",knowledge:"edu",life:"practical",outdoor:"fun"};
+const MATL={phone:"סמארטפון",computer:"מחשב",paper:"נייר ועטים",art:"חומרי יצירה",instrument:"כלי נגינה",kitchen:"ציוד מטבח",tools:"כלי עבודה בסיסיים",none:"ללא ציוד מיוחד"};
+const IMAP={creativity:["creative"],cooking:["cooking"],photo:["photo"],music:["music"],money:["money"],tech:["knowledge","games"],games:["games"],nature:["outdoor"],travel:["knowledge","outdoor"],design:["creative"],science:["knowledge"],history:["knowledge"],life:["life"],sports:["outdoor"],lang:["knowledge"],social:["outdoor"]};
+const gOf=a=>a.g||OLDG[a.cat]||"knowledge";
+ACT.forEach(a=>{if(["a5","a9"].includes(a.id))a.m=["instrument"]});
+const N=(id,g,min,t,o)=>ACT.push(Object.assign({id,g,min,title:t,cat:GRP[g][1],steps:[o.desc||""],q:null,v2:1},o));
+N("c1","cooking",15,"פנקייק בננה בשני מרכיבים",{d:1,c:"cheap",m:["kitchen"],w:"in",p:"any",k:"practical",desc:"פנקייקים קטנים ורכים בלי קמח, מבננה וביצים.",ing:[["בננה בשלה","1"],["ביצים","2"],["קינמון (לא חובה)","קורט"],["שמן או חמאה למחבת","1 כפית"]],st:["מעכו את הבננה במזלג בקערה עד שנוצרת מחית.","הוסיפו את הביצים והקינמון וקצפו במזלג עד לתערובת אחידה.","חממו מחבת על להבה בינונית־נמוכה עם מעט שמן.","יצקו כף תערובת ליצירת פנקייק קטן. הפכו כשהשוליים יציבים, אחרי כ־1–2 דקות, ואפשרו עוד דקה בצד השני.","הגישו חם, אפשר עם פירות או יוגורט."],safe:"העבודה כוללת כיריים ומחבת חמה, ולילדים נדרש פיקוח של מבוגר. יש כאן ביצים, ולכן שימו לב לאלרגיות. שטפו ידיים אחרי נגיעה בביצים לא מבושלות.",tools:"timer",med:{en:"two ingredient banana pancakes",he:"פנקייק בננה שני מרכיבים"}});
+N("c2","cooking",10,"סלט קפרזה מהיר",{d:1,c:"cheap",m:["kitchen"],w:"in",p:"any",k:"practical",desc:"סלט איטלקי פשוט בלי בישול: עגבנייה, מוצרלה ובזיליקום.",ing:[["עגבנייה בשלה גדולה","1"],["מוצרלה","125 גרם"],["עלי בזיליקום","6"],["שמן זית","1 כפית"],["מלח","קורט"]],st:["חתכו את העגבנייה ואת המוצרלה לפרוסות בעובי של כ־1 ס״מ.","סדרו בצלחת לסירוגין: עגבנייה, מוצרלה, עגבנייה.","הניחו עלי בזיליקום בין הפרוסות.","טפטפו שמן זית ופזרו מעט מלח. טעמו והתאימו."],safe:"שימוש בסכין חדה: לילדים נדרש פיקוח של מבוגר. המנה מכילה מוצרי חלב.",med:{en:"caprese salad how to make",he:"סלט קפרזה איך מכינים"}});
+N("c3","cooking",10,"לימונדה עם נענע",{d:1,c:"cheap",m:["kitchen"],w:"in",p:"any",k:"relax",desc:"משקה קר ומרענן שמכינים בכמה דקות.",ing:[["לימונים","2"],["מים קרים","500 מ״ל"],["דבש או סוכר","2 כפות, לפי הטעם"],["עלי נענע","6"],["קרח","לפי הצורך"]],st:["סחטו את הלימונים לכד והוציאו גרעינים.","הוסיפו את הממתיק וערבבו עד שהוא נמס.","הוסיפו את המים וטעמו: אפשר עוד לימון או ממתיק.","הוסיפו קרח ועלי נענע שפשפתם קלות בין האצבעות."],safe:"חיתוך לימונים בסכין דורש פיקוח של מבוגר לילדים. אין לתת דבש לתינוקות מתחת לגיל שנה.",med:{en:"homemade lemonade with mint",he:"לימונדה עם נענע מתכון"}});
+N("p1","photo",15,"צילום מזווית לא שגרתית",{d:1,c:"free",m:["phone"],w:"any",p:"alone",k:"creative",vis:"angle",desc:"צלמו חפץ יומיומי מארבע נקודות מבט והשוו: אותו חפץ ייראה אחרת בכל פעם.",st:["בחרו חפץ יומיומי: כוס, נעל או עציץ, והניחו אותו ליד חלון.","צלמו בגובה העיניים.","צלמו מלמטה: קרבו את הטלפון למשטח והסתכלו כלפי מעלה.","צלמו מלמעלה, ישר כלפי מטה.","צלמו מקרוב, ממרחק של כ־10 ס״מ בערך, כדי שהמצלמה עדיין תתמקד.","לחצו על המסך כדי למקד. אם התמונה בהירה מדי, הורידו את החשיפה באמצעות המחוון שליד הנקודה.","בחרו את התמונה האהובה עליכם ושאלו: מה היא משנה במראה החפץ?"],med:{en:"phone photography camera angles tips",he:"זוויות צילום בטלפון טיפים"}});
+N("p2","photo",20,"אור טבעי מהחלון",{d:2,c:"free",m:["phone"],w:"in",p:"any",k:"creative",vis:"light",desc:"אור מחלון הוא אחד מכלי הצילום הטובים ביותר. נסו שלושה כיווני אור והשוו.",st:["בחרו שעה עם אור רך, למשל בוקר או אחר הצהריים, ושלא יהיה שמש ישירה וחזקה.","כבו את אורות החדר כדי למנוע צבעים מעורבים, וכבו את הפלאש.","העמידו את הנושא (אדם או חפץ) כמטר מהחלון, כך שהאור מגיע מהצד. צלמו.","סובבו כך שהחלון יהיה מאחורי הנושא (אור אחורי) וצלמו שוב. שימו לב לצללים.","סובבו כך שהאור יפגע בנושא מקדימה, וצלמו שלישית.","השוו: באיזו תמונה רואים הכי טוב צורה ומרקם?"],med:{en:"window light photography beginners side light",he:"צילום באור חלון למתחילים"}});
+N("p3","photo",15,"כלל השלישים",{d:1,c:"free",m:["phone"],w:"any",p:"alone",k:"creative",vis:"thirds",desc:"טכניקת קומפוזיציה בסיסית שהופכת תמונה ליותר מעניינת.",st:["הפעילו קווי רשת בהגדרות המצלמה בטלפון (נקראים בדרך כלל Grid).","הרשת מחלקת את התמונה לתשעה חלקים. הנקודות שבהן הקווים נפגשים חזקות חזותית.","בחרו נושא, למשל פרח, בניין או כוס, והציבו אותו על אחת מנקודות החיתוך במקום במרכז.","השאירו מקום בכיוון שאליו הנושא פונה או מסתכל.","צלמו אותו פעם במרכז ופעם לפי הכלל, והשוו."],med:{en:"rule of thirds photography explained",he:"כלל השלישים בצילום"}});
+N("d1","creative",20,"כרטיס ברכה אישי",{d:1,c:"have",m:["paper"],w:"in",p:"alone",k:"creative",desc:"כרטיס בעבודת יד שיעשה למישהו את היום.",st:["קפלו דף A4 לשניים וחזקו את הקפל באמצעות ציפורן או סרגל.","החליטו למי הכרטיס ומה תרצו להגיד, בשורה אחת.","צירו או הדביקו תמונה בחזית: צורה פשוטה, צבעים וכיתוב קצר.","כתבו בפנים ברכה עם פרט אישי אחד שרק אתם מכירים.","חתמו וכתבו תאריך. אפשר להוסיף מעטפה מקופלת מדף נוסף."],safe:"אם משתמשים במספריים, יש להיזהר, ובמיוחד לילדים קטנים.",med:{en:"handmade greeting card ideas easy",he:"כרטיס ברכה בעבודת יד רעיונות"}});
+N("d2","creative",25,"ארגונית עטים מצנצנת",{d:1,c:"have",m:["paper","art"],w:"in",p:"alone",k:"practical",desc:"הפכו צנצנת ריקה לארגונית יפה לשולחן.",st:["בחרו צנצנת נקייה ויבשה. עדיף פלסטיק או זכוכית עבה.","הסירו את התווית: השרו במים חמימים וקלפו בעדינות.","יבשו היטב.","קשטו: כרכו חוט או נייר, או ציירו בטוש לזכוכית או בצבע.","תנו לצבע להתייבש לפי ההוראות באריזה.","מלאו בעטים ובעפרונות."],safe:"זכוכית עלולה להישבר: טפלו בה בזהירות ובמידת הצורך בעזרת מבוגר. עבדו במקום מאוורר כשמשתמשים בצבע.",med:{en:"diy pencil holder from jar",he:"ארגונית עטים מצנצנת"}});
+N("m1","music",10,"קצב 4/4 בעזרת מחיאות כפיים",{d:1,c:"free",m:[],w:"any",p:"alone",k:"challenge",desc:"הקצב הנפוץ ביותר במוזיקה פופולרית. אפשר להתאמן בלי כלי נגינה.",st:["ספרו בקול 1־2־3־4 בקצב אחיד, בערך 60 פעימות לדקה.","מחאו כף רק על 1, ארבע פעמים רצופות.","מחאו כף על 1 ועל 3.","מחאו כף על 2 ועל 4, זהו קצב ה״בקביט״ שמופיע בהרבה שירים.","אפשר להאיץ בהדרגה בעזרת המטרונום."],tools:"metro",med:{en:"4/4 time signature beginner rhythm",he:"קצב 4/4 מתחילים"}});
+N("$1","money",12,"מהו שוק ההון?",{d:1,c:"free",m:[],w:"any",p:"alone",k:"edu",vis:"stock",desc:"הסבר פשוט על חברות, מניות ובורסה.",st:["חברה היא עסק שבבעלות אנשים. כדי לגייס כסף, חברה יכולה למכור חלקים קטנים מהבעלות שלה.","מניה היא חלק כזה: מי שמחזיק מניה הוא בעלים של חלק קטן מאוד בחברה.","בורסה היא מקום מסודר שבו קונים ומוכרים מניות, כמו שוק שמחבר בין קונים למוכרים.","המחיר משתנה לפי היצע וביקוש: כשיותר אנשים רוצים לקנות מאשר למכור, המחיר נוטה לעלות, ולהפך. הציפיות לגבי העתיד משפיעות על כך.","סיכון הוא האפשרות שהמחיר ירד ושמי שמחזיק מניה יפסיד חלק מהכסף או את כולו.","פיזור הוא פיזור הכסף בין כמה חברות כדי שפגיעה באחת לא תפגע בכול."],note:"זהו תוכן לימודי בלבד. אין כאן המלצה לקנות או למכור, ואין הבטחה לרווח. אפשר להפסיד כסף. קטינים לא אמורים לפתוח חשבון מסחר או לסחור בכסף אמיתי.",qq:{q:"מה מייצגת מניה?",o:["הלוואה שנתתם לחברה","חלק קטן מהבעלות בחברה","הבטחה לרווח קבוע"],a:1,ex:"מניה היא חלק מהבעלות, ולכן הערך שלה יכול לעלות וגם לרדת."}});
+N("$2","money",10,"ריבית דריבית: סימולציה",{d:2,c:"free",m:[],w:"any",p:"alone",k:"edu",desc:"בדקו איך חיסכון גדל כשהריבית מצטרפת לקרן, ואיך זה שונה מריבית פשוטה.",st:["הזינו סכום התחלתי, ריבית שנתית ומספר שנים.","השוו בין ריבית פשוטה (על הקרן בלבד) לריבית דריבית (גם על הריבית שנצברה).","שנו את מספר השנים וראו איך ההפרש גדל עם הזמן."],tools:"calc",note:"זוהי המחשה מתמטית שמניחה ריבית קבועה בכל שנה. היא אינה תחזית, ואינה המלצה על מוצר פיננסי."});
+N("$3","money",8,"צרכים מול רצונות",{d:1,c:"free",m:[],w:"any",p:"alone",k:"practical",desc:"סווגו הוצאות לצורך או לרצון. אין תשובה אחת נכונה, וזו התחלה טובה לתקציב.",st:["סווגו כל פריט בעצמכם.","שימו לב לפריטים שקשה להחליט עליהם: לעיתים זה תלוי בכם ובמצב."],tools:"nw"});
+N("g1","games",3,"אתגר זיכרון: 5 ספרות",{d:1,c:"free",m:[],w:"any",p:"alone",k:"challenge",desc:"חמש ספרות מופיעות ל־4 שניות. נסו לזכור אותן.",st:["לחצו התחלה, שננו את הספרות ואז הקלידו אותן."],tools:"mem"});
+N("g2","games",8,"חידת שלושת המתגים",{d:2,c:"free",m:[],w:"any",p:"any",k:"challenge",desc:"שלושה מתגים מחוץ לחדר סגור, ומנורה אחת בפנים.",st:["שלושה מתגים נמצאים מחוץ לחדר סגור. אחד מהם מדליק מנורת להט בחדר.","אפשר להיכנס לחדר פעם אחת בלבד.","איך תדעו איזה מתג שייך למנורה?"],reveal:"מדליקים את מתג 1 לכמה דקות, מכבים אותו, מדליקים את מתג 2 ונכנסים. מנורה דולקת: מתג 2. מנורה כבויה וחמה: מתג 1. מנורה כבויה וקרה: מתג 3."});
+N("l1","life",10,"כתיבת אימייל מקצועי",{d:1,c:"free",m:[],w:"any",p:"alone",k:"practical",desc:"מבנה פשוט לאימייל שמקבלים עליו תשובה.",st:["כתבו נושא ספציפי: “בקשה לפגישה ביום שלישי” טוב יותר מ״שלום״.","פתחו בברכה ושם: “שלום דנה,”.","כתבו במשפט אחד מה המטרה.","פרטו מה בדיוק אתם מבקשים ועד מתי.","סיימו בהודיה וחתימה.","קראו שוב לפני שליחה וחפשו שגיאות."]});
+N("o1","outdoor",20,"ציד אוצרות בצבעים",{d:1,c:"free",m:["phone"],w:"any",p:"any",k:"fun",desc:"משחק מציאה וצילום, לבד או עם חברים, בבית או בחוץ.",st:["בחרו שישה פריטים לחפש: משהו אדום, משהו עגול, משהו ישן ממכם, משהו שמשמיע קול, משהו עם מרקם נעים, משהו שגדל.","צלמו כל מציאה.","אם משחקים עם אחרים: מי שמוצא ראשון את כל הפריטים מנצח, או פשוט השוו תמונות.","בחרו את התמונה המעניינת ביותר."],safe:"בחוץ: שימו לב לתנועה, הישארו באזורים בטוחים. ילדים צריכים לעדכן מבוגר איפה הם."});
+N("o2","outdoor",15,"הליכת צילום של 15 דקות",{d:1,c:"free",m:["phone"],w:"out",p:"alone",k:"relax",desc:"צאו להליכה קצרה וצלמו נושא אחד: קווים, צבעים או צללים.",st:["בחרו נושא: קווים, צבעים או צללים.","צאו להליכה של 15 דקות במקום שאתם מכירים, והסתכלו סביבכם.","צלמו עד 5 תמונות שמתאימות לנושא.","בחרו את שתי התמונות האהובות עליכם."],safe:"שימו לב לתנועה ולסביבה בזמן הצילום ואל תצלמו בזמן חציית כביש."});
+function visInner(a){const C="var(--ac)",T="var(--ink)";
+ if(a.vis=="angle")return`<rect x="140" y="62" width="40" height="46" rx="6" fill="${C}"/><g stroke="${T}" stroke-dasharray="4 3" fill="none"><path d="M70 85L138 85M160 124L160 110M160 28L160 60"/></g><g fill="${T}" font-size="12" text-anchor="middle"><circle cx="58" cy="85" r="10"/><text x="58" y="112">בגובה העיניים</text><circle cx="160" cy="132" r="0"/><text x="160" y="136">מלמטה</text><circle cx="160" cy="20" r="10"/><text x="160" y="14" dy="-12" opacity="0"></text><text x="215" y="24">מלמעלה</text></g>`;
+ if(a.vis=="light")return`<rect x="20" y="15" width="14" height="110" fill="${C}"/><g stroke="${C}" stroke-width="2"><path d="M40 40L140 62M40 70L140 72M40 100L140 82"/></g><circle cx="165" cy="72" r="22" fill="${T}"/><ellipse cx="250" cy="100" rx="40" ry="10" fill="${T}" opacity=".25"/><g fill="${T}" font-size="12" text-anchor="middle"><text x="27" y="135">חלון</text><text x="165" y="115">נושא</text><text x="250" y="124">צל</text><text x="90" y="30">אור מהצד</text></g>`;
+ if(a.vis=="thirds")return`<rect x="60" y="12" width="200" height="116" fill="none" stroke="${T}" stroke-width="2"/><g stroke="${T}" opacity=".5"><path d="M126.7 12V128M193.3 12V128M60 50.7H260M60 89.3H260"/></g><circle cx="193.3" cy="50.7" r="9" fill="${C}"/><text x="160" y="138" text-anchor="middle" font-size="11" fill="${T}">הנושא על נקודת חיתוך</text>`;
+ if(a.vis=="stock")return[["חברה",10],["מניות",90],["בורסה",170],["משקיעים",250]].map(([l,x],i)=>`<rect x="${x}" y="48" width="60" height="42" rx="8" fill="${i%2?C:"none"}" stroke="${T}"/><text x="${x+30}" y="74" text-anchor="middle" font-size="13" fill="${i%2?"#fff":T}">${l}</text>`+(i<3?`<text x="${x+70}" y="74" text-anchor="middle" font-size="14" fill="${T}">←</text>`:"")).join("");
+ return`<text x="160" y="95" text-anchor="middle" font-size="64">${GRP[gOf(a)][0]}</text>`}
+const visV2=(a,big)=>`<div class="vis"><svg viewBox="0 0 320 140" width="100%" height="${big?170:92}" role="img" aria-label="איור מקורי להמחשה, לא צילום" style="color:var(--ink)">${visInner(a)}</svg>${big&&a.vis?`<div class="mut" style="text-align:center">איור מקורי להמחשה (לא צילום אמיתי)</div>`:""}</div>`;
+const av0=actVis;actVis=function(a){return a.v2?visV2(a,false):av0(a)};
+const ol0=openLesson;openLesson=function(id,i){(S.lp=S.lp||{})[id]=i;save();ol0(id,i)};
+const oa0=openAct;openAct=function(id){const a=ACT.find(x=>x.id==id);S.recent=[id,...(S.recent||[]).filter(x=>x!=id)].slice(0,8);save();if(a&&a.v2)return openV2(id);oa0(id)};
+function saveAct(id){const l=S.saved||(S.saved=[]);const i=l.indexOf(id);if(i<0)l.push(id);else l.splice(i,1);save();render()}
+// tools
+let MT=0,NW={},MEM="";
+function tmr(){clearInterval(timer);let s=Math.max(1,Math.min(60,+$("tmn").value||1))*60;const e=$("tt"),f=()=>{e.textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");if(s--<=0){clearInterval(timer);e.textContent="נגמר הזמן"}};f();timer=setInterval(f,1000)}
+function calcRun(){const P=Math.max(0,Math.min(1e7,+$("cP").value||0)),r=Math.max(0,Math.min(30,+$("cR").value||0)),t=Math.max(1,Math.min(60,Math.round(+$("cT").value||1))),f=x=>Math.round(x).toLocaleString("he-IL");
+ $("cres").innerHTML=`<div>ריבית פשוטה אחרי ${t} שנים: <b>${f(P*(1+r/100*t))} ₪</b></div><div>ריבית דריבית: <b>${f(P*Math.pow(1+r/100,t))} ₪</b></div><div class="mut">ההפרש: ${f(P*Math.pow(1+r/100,t)-P*(1+r/100*t))} ₪. ההמחשה אינה תחזית.</div>`}
+const NWI=["שכר דירה","קפה בבית קפה","חשבון חשמל","נעלי ספורט חדשות","ארוחת בוקר","מנוי לסטרימינג"];
+const nwH=()=>NWI.map((x,i)=>`<div class="row sp" style="margin:4px 0"><span>${x}</span><span class="row chips"><button class="sm ${NW[i]=="n"?"on":""}" onclick="NW[${i}]='n';$('nwr').innerHTML=nwH()">צורך</button><button class="sm ${NW[i]=="w"?"on":""}" onclick="NW[${i}]='w';$('nwr').innerHTML=nwH()">רצון</button></span></div>`).join("")+`<div class="mut">צרכים: ${Object.values(NW).filter(v=>v=="n").length} · רצונות: ${Object.values(NW).filter(v=>v=="w").length}. אין תשובה נכונה אחת: ארוחת בוקר או נעליים יכולות להיות צורך או רצון.</div>`;
+function memStart(){MEM=String(Math.floor(10000+Math.random()*90000));$("mt").innerHTML=`<div class="big">${MEM}</div>`;setTimeout(()=>{$("mt").innerHTML=`<input id="mi" inputmode="numeric" aria-label="הספרות"><button class="p" onclick="memChk()">בדיקה</button>`},4000)}
+function memChk(){$("mt").innerHTML=`<div>${$("mi").value.trim()==MEM?"נכון!":"לא בדיוק. המספר היה "+MEM}</div><button onclick="memStart()">שוב</button>`}
+function metroGo(){if(MT){clearInterval(timer);MT=0;return}const bpm=+$("bp").value||60;MT=1;const f=()=>{const d=$("md");if(!d)return;d.style.background="var(--ac)";setTimeout(()=>{if(d)d.style.background="var(--ln)"},120);try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator();o.connect(c.destination);o.frequency.value=880;o.start();o.stop(c.currentTime+.05)}catch(e){}};f();timer=setInterval(f,60000/bpm)}
+function toolV2(a){const T=a.tools;if(!T)return"";
+ if(T=="timer")return`<div class="card"><b>טיימר</b><div class="row"><input id="tmn" type="number" value="2" min="1" max="60" style="width:80px" aria-label="דקות"> דק׳ <button onclick="tmr()">התחלה</button><b id="tt"></b></div></div>`;
+ if(T=="calc")return`<div class="card"><b>סימולציה</b><div class="row"><label style="flex:1">סכום (₪)<input id="cP" type="number" value="1000" oninput="calcRun()"></label><label style="flex:1">ריבית שנתית %<input id="cR" type="number" value="5" oninput="calcRun()"></label><label style="flex:1">שנים<input id="cT" type="number" value="10" oninput="calcRun()"></label></div><button onclick="calcRun()">חישוב</button><div id="cres"></div></div>`;
+ if(T=="nw")return`<div class="card" id="nwr">${nwH()}</div>`;
+ if(T=="mem")return`<div class="card"><div id="mt"><button class="p" onclick="memStart()">התחלה</button></div></div>`;
+ if(T=="metro")return`<div class="card"><b>מטרונום</b><div class="row"><input id="bp" type="range" min="40" max="120" value="60" style="width:60%" oninput="$('bpv').textContent=this.value" aria-label="פעימות לדקה"><span id="bpv">60</span> פעימות לדקה</div><button onclick="metroGo()">התחלה / עצירה</button><div id="md" style="width:30px;height:30px;border-radius:50%;background:var(--ln);margin:8px auto"></div></div>`;return""}
+function pgSet(id,k,i,v){S.pg[id][k][i]=v;save()}
+function qqChk(id,k){const a=ACT.find(x=>x.id==id);$("qr").innerHTML=`<div style="color:${k==a.qq.a?"var(--ac)":"var(--wr)"}">${k==a.qq.a?"נכון":"עדיין לא"}. ${esc(a.qq.ex)}</div>`}
+function openV2(id){const a=ACT.find(x=>x.id==id),P=(S.pg=S.pg||{})[id]||(S.pg[id]={s:{},i:{}}),g=gOf(a);MT=0;clearInterval(timer);
+ const DL=["","קל","בינוני","מאתגר"],CL={free:"בחינם",have:"בחומרים שכבר יש",cheap:"חומרים זולים",buy:"דורש קנייה"};
+ show(`<main><div class="row sp"><span class="tag">${GRP[g][0]} ${esc(GRP[g][1])}</span><span class="mut">${a.min} דק׳ · ${DL[a.d||1]} · ${a.c?CL[a.c]:"עלות לא ידועה"}</span></div><h1>${esc(a.title)}</h1><p>${esc(a.desc||"")}</p>${visV2(a,true)}
+ <div class="card"><b>מה צריך</b><div class="mut">${(a.m&&a.m.length?a.m.map(m=>MATL[m]):["ללא ציוד מיוחד"]).join(" · ")}${a.p=="alone"?" · לבד":a.p=="with"?" · עם עוד אדם":""}${a.w=="out"?" · בחוץ":a.w=="in"?" · בפנים":""}</div></div>
+ ${a.ing?`<div class="card"><b>מצרכים</b>${a.ing.map((x,i)=>`<label class="row"><input type="checkbox" style="width:20px;flex:none" ${P.i[i]?"checked":""} onchange="pgSet('${id}','i',${i},this.checked)">${esc(x[0])} · ${esc(x[1])}</label>`).join("")}</div>`:""}
+ <div class="card"><b>שלבים</b>${a.st.map((x,i)=>`<label class="row" style="align-items:flex-start;margin:6px 0"><input type="checkbox" style="width:20px;flex:none;margin-top:3px" ${P.s[i]?"checked":""} onchange="pgSet('${id}','s',${i},this.checked)"><span>${i+1}. ${esc(x)}</span></label>`).join("")}</div>
+ ${a.safe?`<div class="card" style="background:var(--wrs);color:var(--wr)"><b>בטיחות</b><div>${esc(a.safe)}</div></div>`:""}${a.note?`<div class="card"><b>חשוב לדעת</b><div class="mut">${esc(a.note)}</div></div>`:""}${toolV2(a)}
+ ${a.qq?`<div class="card"><b>${esc(a.qq.q)}</b><div class="row" style="margin-top:6px">${a.qq.o.map((o,k)=>`<button onclick="qqChk('${id}',${k})">${esc(o)}</button>`).join("")}</div><div id="qr"></div></div>`:""}
+ ${a.reveal?`<div class="card"><button onclick="$('rv').style.display='block'">הצגת הפתרון</button><div id="rv" style="display:none;margin-top:8px">${esc(a.reveal)}</div></div>`:""}
+ ${a.med?`<div class="card"><div class="mut">סרטונים ותמונות נוספות: אלה קישורי חיפוש, לא סרטון שנבחר או אומת.</div><div class="row" style="margin-top:6px"><a href="${yt(a.med.en)}" target="_blank" rel="noopener">יוטיוב (אנגלית)</a>${a.med.he?`<a href="${yt(a.med.he)}" target="_blank" rel="noopener">יוטיוב (עברית)</a>`:""}<a href="${gi(a.med.en)}" target="_blank" rel="noopener">תמונות בגוגל</a></div></div>`:""}
+ <div class="row"><button class="p" onclick="doneAct('${id}')">סיימתי</button><button onclick="saveAct('${id}');close_()">שמירה למועד אחר</button><button onclick="close_()">סגירה</button></div></main>`)}
+// recommender
+const DP=()=>S.dp||{};
+const myG=()=>new Set((DP().ints||[]).flatMap(i=>IMAP[i]||[]));
+function feas(a,f){const p=DP();if(f.max&&a.min>f.max)return 1;if(f.min&&a.min<f.min)return 1;if(f.where&&a.w&&a.w!="any"&&a.w!=f.where)return 1;if(f.who=="with"&&a.p=="alone")return 1;if(f.who=="alone"&&a.p=="with")return 1;
+ if(f.free&&a.c&&a.c!="free"&&a.c!="have")return 1;if(f.fresh&&myG().has(gOf(a)))return 1;if((p.avoid||[]).includes(gOf(a)))return 1;
+ if(p.mats&&p.mats.length&&(a.m||[]).some(m=>m!="phone"&&!p.mats.includes(m)))return 1;if(S.fb[a.id]=="not")return 1;return 0}
+function score(a){const p=DP(),g=gOf(a),G=myG(),why=[];let s=1;
+ if(G.has(g)){s+=3;why.push(`מתאים לתחום שבחרתם: ${GRP[g][1]}`)}else{const adv=p.adv==null?1:p.adv;s+=adv*1.2;if(adv>=1)why.push("משהו חדש בשבילכם")}
+ if((p.kinds||[]).includes(a.k||KIND_G[g])){s+=1.5;why.push("בסגנון שאתם אוהבים")}
+ if(ACT.some(x=>gOf(x)==g&&["love","more"].includes(S.fb[x.id]))){s+=2;why.push("דומה למה שאהבתם")}
+ if(ACT.filter(x=>gOf(x)==g&&S.fb[x.id]=="not").length>=2)s-=3;
+ if(S.fb2&&S.fb2[a.id])s-=2;if((S.recent||[]).includes(a.id))s-=4;if(S.dc.includes(a.id))s-=3;if(p.dur&&Math.abs(a.min-p.dur)<=5)s+=1;
+ return{s,why}}
+function recs(f,n){f=f||{};return ACT.filter(a=>!feas(a,f)&&(f.again||!S.dc.includes(a.id))).map(a=>Object.assign({a},score(a))).sort((x,y)=>y.s-x.s).slice(0,n||99)}
+const wpick=p=>{const last=(S.recent||[])[0],lg=last&&ACT.find(x=>x.id==last),w=p.map(x=>Math.max(.3,x.s+1)*(lg&&gOf(lg)==gOf(x.a)?.5:1));let r=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<p.length;i++){r-=w[i];if(r<=0)return p[i]}return p[p.length-1]};
+const actCard=(a,why)=>`<div class="dcd">${actVis(a)}<div class="dtx"><div class="row sp"><span class="tag">${GRP[gOf(a)][0]} ${esc(GRP[gOf(a)][1])}</span><span class="mut">${a.min} דק׳</span></div><h3 style="margin:6px 0 2px">${esc(a.title)}</h3><p class="mut" style="margin:0 0 6px">${esc(adesc(a))}</p>${why&&why.length?`<div class="mut" style="font-size:12px">${esc(why[0])}</div>`:""}<div class="row" style="margin-top:8px"><button class="p" onclick="openAct('${a.id}')">התחלה</button><button class="sm" onclick="saveAct('${a.id}')">${(S.saved||[]).includes(a.id)?"נשמר ✓":"שמירה"}</button></div></div></div>`;
+// surprise machine
+let SF={t:6,max:0,min:0,where:"",who:"",free:false,fresh:false},SR=null;
+const TM=[["5",5,0],["10",10,0],["15",15,0],["20",20,0],["30",30,0],["45+",0,30],["הפתיעו אותי",0,0]];
+function pickPool(){const f={max:SF.max,min:SF.min,where:SF.where,who:SF.who,free:SF.free,fresh:SF.fresh};let p=recs(f);if(!p.length)p=recs(Object.assign({again:1},f));const rc=(S.recent||[]).slice(0,3),q=p.filter(x=>!rc.includes(x.a.id));return q.length?q:p}
+function openSurprise(){const c=(on,t,f)=>`<button class="${on?"on":""}" onclick="${f};openSurprise()">${t}</button>`;
+ show(`<main><h1>מכונת ההפתעות</h1><p class="mut">לא יודע מה בא לך לעשות? תן למומנטום לבחור בשבילך.</p>
+ <div class="mut">כמה זמן יש לך?</div><div class="row chips">${TM.map((x,i)=>c(SF.t==i,x[0]+(i<6?" דק׳":""),`SF.t=${i};SF.max=${x[1]};SF.min=${x[2]}`)).join("")}</div>
+ <div class="row chips" style="margin:8px 0">${c(SF.where=="in","בפנים",`SF.where=SF.where=='in'?'':'in'`)}${c(SF.where=="out","בחוץ",`SF.where=SF.where=='out'?'':'out'`)}${c(SF.who=="alone","לבד",`SF.who=SF.who=='alone'?'':'alone'`)}${c(SF.who=="with","עם אחרים",`SF.who=SF.who=='with'?'':'with'`)}${c(SF.free,"בחינם",`SF.free=!SF.free`)}${c(SF.fresh,"חדש בשבילי",`SF.fresh=!SF.fresh`)}</div>
+ <div class="row" style="flex-wrap:nowrap;margin:10px 0">${[0,1,2].map(i=>`<div class="reel" id="rl${i}"><div class="strip" id="st${i}"><div class="it">${["🎲","⏱️","✨"][i]}</div></div></div>`).join("")}</div>
+ <div class="row"><button class="p big2" id="spb" onclick="spin()">סובב לי הפתעה</button><button onclick="close_()">סגירה</button></div><div id="sres" role="status" style="margin-top:12px"></div></main>`)}
+function spin(){const pool=pickPool(),res=$("sres");if(!pool.length){res.innerHTML=`<div class="card">אין פעילות שמתאימה למסננים האלה. נסו להסיר מסנן או להרחיב את הזמן.</div>`;return}
+ const x=wpick(pool),a=x.a,g=gOf(a),KE={creative:"🎨",practical:"🛠️",challenge:"🧩",relax:"😌",fun:"🎉",edu:"📘",surprise:"✨"},ke=KE[a.k||KIND_G[g]]||"✨",
+  sets=[Object.values(GRP).map(v=>v[0]),["5′","10′","15′","20′","30′","45′"],Object.values(KE)],fin=[GRP[g][0],a.min+"′",ke];
+ S.recent=[a.id,...(S.recent||[]).filter(i=>i!=a.id)].slice(0,8);save();res.innerHTML="";$("spb").disabled=true;
+ const H=84,n=22,anims=[0,1,2].map(i=>{const items=[...Array(n-1)].map(()=>sets[i][Math.floor(Math.random()*sets[i].length)]).concat(fin[i]),st=$("st"+i);st.innerHTML=items.map(t=>`<div class="it">${t}</div>`).join("");
+  return rm()||!st.animate?null:st.animate([{transform:"translateY(0)"},{transform:`translateY(-${(n-1)*H}px)`}],{duration:1400+i*600,easing:"cubic-bezier(.12,.75,.2,1)",fill:"forwards"}).finished});
+ const show_=()=>{[0,1,2].forEach(i=>{const st=$("st"+i);st.style.transform=`translateY(-${(n-1)*H}px)`});$("spb").disabled=false;$("spb").textContent="סובב שוב";
+  const mats=(a.m&&a.m.length?a.m.map(m=>MATL[m]).join(", "):"ללא ציוד מיוחד"),CL={free:"בחינם",have:"בחומרים שכבר יש",cheap:"חומרים זולים",buy:"דורש קנייה"};
+  res.innerHTML=`<div class="dcd">${actVis(a)}<div class="dtx"><div class="mut">הפעילות שלך:</div><h2 style="margin:4px 0">${esc(a.title)}</h2><p class="mut">${esc(adesc(a))}</p><div class="mut">${GRP[g][0]} ${esc(GRP[g][1])} · ${a.min} דק׳ · ${["","קל","בינוני","מאתגר"][a.d||1]} · ${a.c?CL[a.c]:"עלות לא ידועה"}</div><div class="mut">ציוד: ${esc(mats)}</div><div class="card" style="margin:8px 0">למה נבחרה: ${esc(x.why.length?x.why.join(" · "):"בחירה אקראית מתוך הפעילויות המתאימות לזמן ולמסננים")}</div><div class="row"><button class="p" onclick="openAct('${a.id}')">התחלה</button><button onclick="saveAct('${a.id}');spin()">שמירה למועד אחר</button><button onclick="spin()">סובב שוב</button></div><div class="mut" style="margin-top:6px">אין חובה לעשות את זה. אפשר לסגור או לסובב שוב.</div></div></div>`};
+ if(anims[0])Promise.all(anims).then(show_);else show_()}
+// questionnaire
+const O=(a)=>a.map(([k,e,l])=>[k,e,l]);
+const QS=[{k:"ints",t:"מה אתם אוהבים?",m:1,c:1,o:[["creativity","🎨","יצירה ו־DIY"],["cooking","🍳","בישול ואוכל"],["photo","📸","צילום"],["music","🎸","מוזיקה"],["money","💰","עסקים וכסף"],["tech","💻","טכנולוגיה"],["games","🧩","משחקים וחידות"],["nature","🌿","טבע וחוץ"],["travel","🧭","טיולים וגילוי"],["design","✏️","עיצוב"],["science","🔬","מדע"],["history","🏛️","היסטוריה וידע כללי"],["life","🧰","כישורי חיים"],["sports","🏃","ספורט ותנועה"],["lang","🗣️","שפות"],["social","👥","פעילויות חברתיות"]]},
+ {k:"kinds",t:"איזה סוג חוויה אתם מעדיפים?",m:1,o:[["creative","🎨","משהו יצירתי"],["practical","🛠️","משהו מעשי"],["challenge","🧩","משהו מאתגר"],["relax","😌","משהו מרגיע"],["fun","🎉","משהו מבדר"],["edu","📘","משהו לימודי"],["surprise","✨","משהו מפתיע"]]},
+ {k:"who",t:"עם מי נוח לכם לעשות פעילויות?",o:[["alone","🙂","לבד"],["friends","👫","עם חברים"],["family","🏠","עם המשפחה"],["any","🤝","כל אחד מהם"]]},
+ {k:"mats",t:"מה בדרך כלל יש לכם בהישג יד?",m:1,o:[["phone","📱","סמארטפון"],["computer","💻","מחשב"],["paper","✏️","נייר ועטים"],["art","🖌️","חומרי יצירה"],["instrument","🎸","כלי נגינה"],["kitchen","🍳","ציוד מטבח"],["tools","🔧","כלי עבודה בסיסיים"],["none","🫙","אין ציוד מיוחד"]]},
+ {k:"dur",t:"כמה זמן בדרך כלל נוח לכם?",o:[[5,"⏱️","5 דקות"],[10,"⏱️","10 דקות"],[20,"⏱️","15–20 דקות"],[30,"⏱️","30 דקות"],[60,"⏱️","45–60 דקות"],[0,"🔀","גמיש"]]},
+ {k:"adv",t:"עד כמה להפתיע אתכם?",o:[[0,"🏡","בעיקר דברים שאני כבר אוהב"],[1,"🌗","שילוב של מוכר וחדש"],[2,"🎲","הפתיעו אותי בדברים אחרים לגמרי"]]},
+ {k:"avoid",t:"יש משהו שאתם לא אוהבים?",m:1,t2:1,o:Object.entries(GRP).map(([k,v])=>[k,v[0],v[1]])}];
+let QD={},QI=0;
+function openQ(){QD=JSON.parse(JSON.stringify(S.dp||{}));QI=0;qShow()}
+function qPick(k,v){const q=QS.find(x=>x.k==k);if(q.m){const l=QD[k]||(QD[k]=[]),i=l.indexOf(v);i<0?l.push(v):l.splice(i,1)}else QD[k]=v;qShow()}
+function qShow(){const q=QS[QI],sel=v=>q.m?(QD[q.k]||[]).includes(v):QD[q.k]===v;
+ show(`<main><div class="bar"><i style="width:${(QI+1)/QS.length*100}%"></i></div><div class="mut" style="margin:6px 0">שאלה ${QI+1} מתוך ${QS.length} · אפשר לדלג על כל שאלה</div><h1>${q.t}</h1>
+ <div class="qg">${q.o.map(([v,e,l])=>`<button class="qc ${sel(v)?"on":""}" onclick='qPick(${JSON.stringify(q.k)},${JSON.stringify(v)})' aria-pressed="${sel(v)}"><span style="font-size:28px">${e}</span><span>${l}</span></button>`).join("")}</div>
+ ${q.c?`<label>תחום אחר שחשוב לכם<input id="qx" value="${esc(QD.cust||"")}"></label>`:""}${q.t2?`<label>משהו אחר שלא בא לכם<input id="qx" value="${esc(QD.avoidTxt||"")}"></label>`:""}
+ <div class="row" style="margin-top:12px">${QI>0?`<button onclick="qNext(-1)">חזרה</button>`:""}<button class="p" onclick="qNext(1)">${QI==QS.length-1?"שמירה":"הבא"}</button><button onclick="qNext(1,1)">דלג</button><button onclick="close_()">סגירה</button></div></main>`)}
+function qNext(d,skip){const q=QS[QI],x=$("qx");if(x&&!skip){if(q.c)QD.cust=x.value.trim();if(q.t2)QD.avoidTxt=x.value.trim()}
+ if(QI+d>=QS.length){QD.set=true;S.dp=QD;save();close_();return}QI=Math.max(0,QI+d);qShow()}
+let CATF="";
+V.disc=()=>{const R=recs({},3),G=myG(),cnt=g=>ACT.filter(a=>gOf(a)==g).length,sec=(t,h)=>`<h2>${t}</h2>${h}`,cards=l=>l.length?`<div class="dg">${l.map(x=>actCard(x.a||x,x.why)).join("")}</div>`:`<div class="mut">אין פעילות מתאימה כרגע.</div>`;
+ const cont=ACT.filter(a=>!S.dc.includes(a.id)&&((a.lesson&&(S.lp||{})[a.id]>0)||(a.v2&&S.pg&&S.pg[a.id]&&(Object.values(S.pg[a.id].s).some(Boolean)||Object.values(S.pg[a.id].i).some(Boolean))))),
+  sv=ACT.filter(a=>(S.saved||[]).includes(a.id)),ne=recs({fresh:true},3),tms=[5,10,20,30].map(t=>({t,l:recs({max:t},40).filter(x=>x.a.min>(t==5?0:t/2)).slice(0,2)}));
+ return`<div class="row sp"><h1>גילוי</h1><div class="row"><button onclick="openQ()">${S.dp&&S.dp.set?"עדכון העדפות":"ספרו לנו מה אתם אוהבים"}</button><button onclick="openCr()">הדברים שיצרתי</button></div></div>
+ <div class="hero"><div class="mut">מכונת ההפתעות</div><h2 style="margin:6px 0">לא יודע מה בא לך לעשות?</h2><p class="mut">תן למומנטום לבחור בשבילך, לפי הזמן, התחומים והציוד שלך.</p><button class="p big2" onclick="openSurprise()">סובב לי הפתעה</button></div>
+ ${S.dp&&S.dp.set?"":`<div class="card">כדי שההמלצות יתאימו לכם, ענו על כמה שאלות קצרות (אפשר לדלג).</div>`}
+ ${sec("מומלץ בשבילך",cards(R))}
+ ${sec("חקרו לפי תחום",`<div class="qg">${Object.entries(GRP).map(([k,v])=>`<button class="qc ${CATF==k?"on":""}" onclick="CATF=CATF=='${k}'?'':'${k}';render()"><span style="font-size:28px">${v[0]}</span><span>${v[1]} (${cnt(k)})</span></button>`).join("")}</div>${CATF?cards(ACT.filter(a=>gOf(a)==CATF)):""}`)}
+ ${sec("פעילויות קצרות",tms.map(x=>`<div class="mut" style="margin-top:8px"><b>עד ${x.t} דקות</b></div>${cards(x.l)}`).join(""))}
+ ${sec("נסו משהו חדש",G.size?cards(ne):`<div class="mut">בחרו תחומים בשאלון כדי לראות מה חדש בשבילכם.</div>`)}
+ ${cont.length?sec("המשיכו מאיפה שעצרתם",cards(cont)):""}${sv.length?sec("שמרתי לאחר כך",cards(sv)):""}`};
+// ---- first-run, return & backup ----
+const OBG=[["exam","📚","להתכונן למבחן או ללמוד חומר","לימודים","להתכונן למבחן"],["project","🚀","לבנות פרויקט או עסק","עסקים","לבנות פרויקט"],["music","🎸","ללמוד כלי נגינה","מיומנות","ללמוד לנגן"],["org","🗂️","להתארגן ולהספיק יותר","אישי","להתארגן ולהספיק יותר"],["other","✨","משהו אחר","אישי","המטרה שלי"]];
+let OB={},WBG=0;
+const LASTV=S.last;S.last=today();try{save()}catch(e){}
+if(LASTV&&LASTV<today()&&S.wbd!=today())WBG=Math.max(1,Math.round((new Date(today())-new Date(LASTV))/864e5));
+const dsince=d=>d?Math.round((new Date(today())-new Date(d))/864e5):999;
+function openOB(){OB={step:0,goal:"",name:S.name||"",avail:S.avail||20,diff:[],txt:""};obShow()}
+function obKeep(){const n=$("ob_n"),t=$("ob_t");if(n)OB.name=n.value.trim();if(t)OB.txt=t.value.trim()}
+function obDiff(k){obKeep();const i=OB.diff.indexOf(k);i<0?OB.diff.push(k):OB.diff.splice(i,1);obShow()}
+function obShow(){const s=OB.step;let b="";
+ if(s==0)b=`<h1>ברוכים הבאים למומנטום</h1><p class="mut">שלוש שאלות קצרות, ואז תקבלו צעד ראשון קטן להתחיל איתו עכשיו.</p><label>איך לקרוא לך? (לא חובה)<input id="ob_n" value="${esc(OB.name)}"></label><h2>מה הכי בא לך להשיג?</h2><div class="qg">${OBG.map(([k,e,l])=>`<button class="qc ${OB.goal==k?"on":""}" onclick="obKeep();OB.goal='${k}';obShow()"><span style="font-size:28px">${e}</span><span>${l}</span></button>`).join("")}</div>${OB.goal?`<label>במילים שלכם${OB.goal=="other"?"":" (אפשר לדייק)"}<input id="ob_t" value="${esc(OB.txt)}" placeholder="למשל: להתכונן למבחן בהיסטוריה"></label>`:""}`;
+ else if(s==1)b=`<h1>כמה זמן ביום נוח לך?</h1><div class="qg">${[10,20,30,60].map(v=>`<button class="qc ${OB.avail==v?"on":""}" onclick="OB.avail=${v};obShow()"><span style="font-size:28px">⏱️</span><span>${v} דקות</span></button>`).join("")}</div>`;
+ else b=`<h1>מה בדרך כלל מפריע?</h1><p class="mut">אפשר לבחור כמה, או לדלג.</p><div class="qg">${[["start","לא יודע איפה להתחיל"],["delay","דוחה לאחר כך"],["forget","שוכח"],["big","המשימות נראות לי גדולות מדי"]].map(([k,l])=>`<button class="qc ${OB.diff.includes(k)?"on":""}" onclick="obDiff('${k}')">${l}</button>`).join("")}</div>`;
+ show(`<main><div class="bar"><i style="width:${(s+1)/3*100}%"></i></div>${b}<div id="obe" style="color:var(--wr);min-height:20px"></div><div class="row"><button class="p" onclick="obNext()">${s==2?"בואו נתחיל":"הבא"}</button><button onclick="obSkip()">דלג</button></div></main>`)}
+function obNext(){obKeep();if(OB.step==0&&!OB.goal&&!OB.txt){$("obe").textContent="בחרו מטרה, או לחצו “דלג”";return}if(OB.step<2){OB.step++;obShow()}else obFinish()}
+function obSkip(){obKeep();if(OB.step<2){OB.step++;obShow()}else obFinish()}
+function obFinish(){S.ob=1;if(OB.name)S.name=OB.name;S.avail=OB.avail;
+ if(!OB.goal&&!OB.txt){save();close_();return}
+ const o=OBG.find(x=>x[0]==OB.goal)||OBG[4],title=OB.txt||o[4],g={id:uid(),title,cat:o[3],deadline:"",ms:plan(title,o[3]),src:[]};
+ const tiny={id:uid(),t:"צעד ראשון: כתבו במשפט אחד מה אתם רוצים להשיג",min:5,desc:"לא צריך שיהיה מושלם. משפט אחד מספיק.",cond:"משפט אחד כתוב",done:false,prio:3,post:0,due:today()};
+ g.ms[0].tasks.unshift(tiny);S.goals.push(g);save();ov=null;tab="home";render();focus(tiny.id)}
+setTimeout(()=>{if(!S.ob&&!S.goals.length&&!S.log.length&&!ov){openOB()}},400);
+function exp(){S.bk=today();save();const j=JSON.stringify(S);show(`<main><h1>גיבוי ושחזור</h1><p class="mut">העתיקו את הטקסט הבא ושמרו אותו במקום בטוח (הערות, מייל לעצמכם). כדי לשחזר, הדביקו אותו בשדה השחזור. קבצים מצורפים למשימות לא נכללים בגיבוי.</p><textarea id="bkt" rows="5" readonly onfocus="this.select()" aria-label="נתוני גיבוי">${esc(j)}</textarea><div class="row"><button class="p" onclick="bkCopy()">העתקה</button></div><div id="bkm" class="mut" role="status"></div><h2>שחזור</h2><textarea id="bkr" rows="4" placeholder="הדביקו כאן גיבוי"></textarea><div class="row"><button onclick="impPaste()">שחזור מהטקסט</button><button onclick="close_()">סגירה</button></div></main>`)}
+function bkCopy(){const t=$("bkt");t.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}$("bkm").textContent=ok?"הועתק":"ההעתקה האוטומטית נחסמה. הטקסט מסומן, לחצו להעתקה ידנית (Ctrl+C או לחיצה ארוכה)."}
+function impPaste(){try{const d=JSON.parse($("bkr").value);if(!d||!Array.isArray(d.goals)||!Array.isArray(d.log))throw 0;if(!confirm("לשחזר מהגיבוי? הנתונים הנוכחיים יוחלפו."))return;S=Object.assign({},D,d);save();tab="home";sub=null;close_()}catch(e){$("bkm")&&0;alert("הטקסט אינו גיבוי תקין של מומנטום")}}
+const oh3=V.home;
+V.home=()=>{
+ if(!S.goals.length&&!S.log.length)return`<div class="hm"><h1 style="font-size:30px">${hello()}${S.name?`, ${esc(S.name)}`:""}!</h1><p class="mut">מומנטום הופך מטרה לצעדים קטנים. הנה איך להתחיל:</p><div class="hero hx"><svg viewBox="0 0 220 160" width="190" height="140" aria-hidden="true"><circle cx="150" cy="60" r="52" fill="#fff" opacity=".12"/><circle cx="60" cy="110" r="36" fill="#fff" opacity=".1"/><g fill="#fff"><rect x="96" y="96" width="22" height="40" rx="6" opacity=".55"/><rect x="126" y="72" width="22" height="64" rx="6" opacity=".75"/><rect x="156" y="44" width="22" height="92" rx="6"/></g><path d="M100 70l22-20 18 12 38-34" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><h2 style="margin:0 0 6px;font-size:22px">צעד ראשון בפחות מדקה</h2><p class="mut">שלוש שאלות קצרות, ואנחנו פותחים לכם משימה ראשונה מוכנה.</p><button class="p big2" onclick="openOB()">בואו נתחיל</button></div><div class="g2"><div class="card"><b>יש לכם כבר מטרה?</b><div class="mut">צרו יעד, והאפליקציה תפרק אותו למשימות.</div><button style="margin-top:8px" onclick="go('goals');sub='new';render()">יעד חדש</button></div><div class="card"><b>סתם בא לעשות משהו מעניין?</b><div class="mut">מכונת ההפתעות תבחר לכם פעילות.</div><button style="margin-top:8px" onclick="openSurprise()">סובב לי הפתעה</button></div></div></div>`;
+ let x="";const n=nextAction(),L=S.log.filter(l=>l.type=="task");
+ if(WBG&&S.wbd!=today()&&!L.some(l=>l.d==today())){const last=L.length?L[L.length-1]:null,lt=last&&findT(last.id);
+  x+=`<div class="card" style="background:var(--acs)"><b>ברוכים השבים${S.name?", "+esc(S.name):""}</b><div>${lt?`בפעם הקודמת סיימתם: ${esc(lt.t.t)}.`:"טוב לראות אתכם."} ${n?`צעד קטן להמשך: ${esc(n.t.t)} (${n.t.min} דק׳).`:""}</div><div class="row" style="margin-top:8px">${n?`<button class="p" onclick="focus('${n.t.id}')">התחלה</button>`:""}<button onclick="S.wbd=today();WBG=0;save();render()">לא עכשיו</button></div></div>`}
+ if(L.length>=3&&dsince(S.bk)>=14&&S.bkd!=today())x+=`<div class="card"><b>הנתונים שלכם שמורים רק בדפדפן הזה</b><div class="mut">גיבוי קצר מאפשר לשחזר אותם אחרי החלפת מכשיר או ניקוי דפדפן.</div><div class="row" style="margin-top:8px"><button class="p" onclick="exp()">גיבוי עכשיו</button><button onclick="S.bkd=today();save();render()">מאוחר יותר</button></div></div>`;
+ return oh3().replace('<div class="hm">','<div class="hm">'+x)};
+function ring(p){const r=22,c=2*Math.PI*r;return`<svg class="ring" viewBox="0 0 56 56" width="56" height="56" role="img" aria-label="${p}%"><circle cx="28" cy="28" r="${r}" fill="none" stroke="var(--ln)" stroke-width="6"/><circle cx="28" cy="28" r="${r}" fill="none" stroke="url(#rg)" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(c*p/100).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 28 28)"/><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5545E0"/><stop offset="1" stop-color="#20B7C8"/></linearGradient></defs><text x="28" y="33" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor">${p}</text></svg>`}
+function burst(){if(rm()||!document.body.appendChild||!document.createElement("i").animate)return;const C=["#5545E0","#20B7C8","#F6B26B","#E86AA6","#7BD389"];for(let i=0;i<26;i++){const e=document.createElement("i"),a=Math.random()*Math.PI*2,d=70+Math.random()*130;e.className="cf";e.style.cssText=`background:${C[i%5]};inset-inline-start:50%;top:55%`;document.body.appendChild(e);e.animate([{transform:"translate(0,0) rotate(0)",opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d+60}px) rotate(${Math.random()*540}deg)`,opacity:0}],{duration:900+Math.random()*400,easing:"cubic-bezier(.2,.7,.3,1)"}).onfinish=()=>e.remove()}}
+function countUp(){if(rm()||!document.querySelectorAll||!window.requestAnimationFrame)return;document.querySelectorAll(".tile b").forEach(el=>{const n=parseInt(el.textContent,10);if(!(n>0)||String(n)!==el.textContent.trim())return;const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/600);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
+function orbCard(){const td=today(),open=allTasks().filter(t=>!t.done&&dueOf(t)&&dueOf(t)<=td).length,dn=S.log.filter(l=>l.d==td&&l.type=="task").length,tot=dn+open,p=tot?Math.round(100*dn/tot):0,r=70,c=2*Math.PI*r,
+ msg=open>0?`${open} משימות נשארו להיום`:dn>0?"סיימתם את כל מה שתוזמן להיום":"אין משימות מתוזמנות להיום",sub=open>0?(dn>0?`כבר ${dn} מאחוריכם. המשך כך, בקצב שלכם.`:"צעד קטן אחד יזיז את הכדור."):dn>0?"זמן מצוין לנוח או לגלות משהו חדש.":"הוסיפו משימה, או סובבו הפתעה.";
+ return`<div class="orbc"><div class="orbt"><div class="mut">היום שלך במומנטום</div><div class="orbm">${msg}</div><div class="mut">${sub}</div><div class="row" style="margin-top:10px"><button class="p" onclick="newTask('m')">＋ משימה</button><button onclick="openSurprise()">הפתעה</button></div></div>
+ <svg class="orb" viewBox="0 0 200 200" width="190" height="190" role="img" aria-label="${dn} משימות הושלמו היום, ${p}% מהמתוזמן"><defs><radialGradient id="oc" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#9C8CFF"/><stop offset="1" stop-color="#3F32C4"/></radialGradient><linearGradient id="og" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C6CFF"/><stop offset="1" stop-color="#20D3C8"/></linearGradient><filter id="bl"><feGaussianBlur stdDeviation="9"/></filter></defs>
+ <circle class="glow" cx="100" cy="100" r="58" fill="url(#og)" filter="url(#bl)" opacity=".55"/><circle cx="100" cy="100" r="${r}" fill="none" stroke="var(--ln)" stroke-width="9"/><circle cx="100" cy="100" r="${r}" fill="none" stroke="url(#og)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(c*p/100).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 100 100)"/>
+ <g class="core"><circle cx="100" cy="100" r="50" fill="url(#oc)"/></g><g class="orbit"><circle cx="100" cy="22" r="5" fill="#20D3C8"/><circle cx="168" cy="140" r="3.5" fill="#F6B26B"/><circle cx="34" cy="146" r="3" fill="#E86AA6"/></g><text x="100" y="112" text-anchor="middle" font-size="34" font-weight="800" fill="#fff">${dn}</text></svg></div>`}
+// ---- task attachments ----
+const FP="momentum.f.";let AT={list:[],tid:null},AP=null;
+const fmtSz=n=>n>1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB";
+const isImg=a=>/^image\//.test(a.type||""),isPdf=a=>a.type=="application/pdf",isTxt=a=>/^text\//.test(a.type||"")||/\.(txt|md|csv)$/i.test(a.name||"");
+function fclean(t){(t.att||[]).forEach(a=>{if(a.kind=="f")try{localStorage.removeItem(FP+a.id)}catch(e){}})}
+function attIn(){return AT.list.map((a,i)=>`<div class="row sp task"><span>${a.kind=="l"?"🔗":isImg(a)?"🖼️":"📄"} ${esc(a.name)} <span class="mut">${a.kind=="l"?"":fmtSz(a.size)}</span></span><button class="sm" onclick="attDel(${i})" aria-label="הסרת קובץ">✕</button></div>`).join("")||`<div class="mut">אין קבצים מצורפים</div>`}
+function attBox(list){AT={list,tid:null};return`<div class="card"><b>קבצים מצורפים</b><div class="mut">תמונות, PDF וקבצי טקסט נשמרים במכשיר זה בלבד ואינם נכללים בגיבוי. אפשר גם להוסיף קישור.</div><div id="attb">${attIn()}</div><input type="file" multiple accept="image/png,image/jpeg,image/webp,application/pdf,text/plain,.txt,.md,.csv" onchange="attAdd(this)" aria-label="הוספת קובץ"><div class="row" style="flex-wrap:nowrap"><input id="atl" placeholder="קישור https://…" aria-label="קישור"><button onclick="attLink()">הוספת קישור</button></div><div id="atm" role="status" style="color:var(--wr);min-height:18px"></div></div>`}
+function attCtx(list,tid){AT.list=list;AT.tid=tid}
+const rdURL=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=()=>no(new Error("לא ניתן לקרוא את הקובץ"));r.readAsDataURL(f)});
+function downs(d){return new Promise((ok,no)=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1200/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);ok(c.toDataURL("image/jpeg",.78))};im.onerror=()=>no(new Error("לא ניתן לקרוא את התמונה"));im.src=d})}
+async function attOne(f){const ext=(f.name.split(".").pop()||"").toLowerCase(),type=f.type||(ext=="pdf"?"application/pdf":/^(txt|md|csv)$/.test(ext)?"text/plain":"");
+ const img=/^image\/(png|jpeg|webp)$/.test(type),pdf=type=="application/pdf",txt=/^text\//.test(type)||/^(txt|md|csv)$/.test(ext);
+ if(!img&&!pdf&&!txt)throw new Error(`הקובץ ${f.name} אינו נתמך. אפשר לצרף תמונה, PDF או קובץ טקסט, או להוסיף קישור.`);
+ if(f.size>(img?8e6:1.5e6))throw new Error(`הקובץ ${f.name} גדול מדי (${img?"עד 8MB לתמונה":"עד 1.5MB"})`);
+ let d=await rdURL(f);if(img)d=await downs(d);const id=uid();
+ try{localStorage.setItem(FP+id,d)}catch(e){throw new Error("אין מספיק מקום באחסון של הדפדפן. הסירו קבצים ישנים או נסו קובץ קטן יותר.")}
+ AT.list.push({id,name:f.name,type:img?"image/jpeg":pdf?type:"text/plain",size:Math.round(d.length*.75),kind:"f"})}
+async function attAdd(inp){const fs=[...inp.files];inp.value="";const m=$("atm");if(m)m.textContent="";for(const f of fs){try{await attOne(f)}catch(e){if(m)m.textContent=e.message||String(e)}}const b=$("attb");if(b)b.innerHTML=attIn();if(AT.tid)save()}
+function attLink(){const v=$("atl").value.trim(),m=$("atm");if(!/^https?:\/\/[^\s]+\.[^\s]+/i.test(v)){m.textContent="קישור חייב להתחיל ב־http או https";return}let h=v;try{h=new URL(v).hostname}catch(e){}AT.list.push({id:uid(),name:h,kind:"l",url:v});$("atl").value="";m.textContent="";$("attb").innerHTML=attIn();if(AT.tid)save()}
+function attDel(i){const a=AT.list[i];if(!a)return;if(a.kind=="f")try{localStorage.removeItem(FP+a.id)}catch(e){}AT.list.splice(i,1);$("attb").innerHTML=attIn();if(AT.tid)save()}
+const attChip=t=>t.att&&t.att.length?`<div style="margin-top:4px"><button class="sm" onclick="attOpen('${t.id}')">📎 ${t.att.length} קבצים מצורפים</button></div>`:"";
+function attItem(a,i){if(a.kind=="l")return`<div class="card"><b>${esc(a.name)}</b><div><a href="${esc(a.url)}" target="_blank" rel="noopener">פתיחת הקישור</a></div></div>`;
+ let d=null;try{d=localStorage.getItem(FP+a.id)}catch(e){}
+ if(!d)return`<div class="card"><b>${esc(a.name)}</b><div class="mut">הקובץ לא נמצא באחסון (ייתכן שהנתונים נוקו או שהקובץ הועלה ממכשיר אחר).</div></div>`;
+ return`<div class="card"><b>${esc(a.name)}</b> <span class="mut">${fmtSz(a.size)}</span>${isImg(a)?`<img src="${esc(d)}" alt="${esc(a.name)}" style="max-width:100%;border-radius:12px;margin-top:8px">`:isPdf(a)?`<iframe src="${esc(d)}" title="${esc(a.name)}" style="width:100%;height:60vh;border:1px solid var(--ln);border-radius:12px;margin-top:8px"></iframe><div class="mut">אם התצוגה ריקה, הדפדפן חוסם תצוגת PDF מוטמעת.</div>`:`<pre id="at${i}" dir="auto" style="white-space:pre-wrap;text-align:start">טוען…</pre>`}</div>`}
+function attOpen(tid){const r=findT(tid);if(!r)return;AP=ov;const L=r.t.att||[];
+ show(`<main><div class="mut">${esc(r.g.title)}</div><h1>${esc(r.t.t)}</h1>${L.map(attItem).join("")||`<div class="card">אין קבצים</div>`}<button onclick="AP?show(AP):close_()">חזרה</button></main>`);
+ setTimeout(()=>L.forEach((a,i)=>{if(a.kind=="f"&&isTxt(a)){let d=null;try{d=localStorage.getItem(FP+a.id)}catch(e){}if(d&&window.fetch)fetch(d).then(x=>x.text()).then(t=>{const e=$("at"+i);if(e)e.textContent=t.slice(0,20000)}).catch(()=>{})}}),0)}
+function ntCancel(){fclean({att:NT.pf||[]});NT.pf=[];close_()}
+// ---- actions ----
+function addGoal(){const t=$("gt").value.trim();if(t.length<3){$("ge").textContent="כתבו לפחות 3 תווים";return}
+ DF={t,d:$("gd").value,c:$("gc").value};if(DS.length)return analyzeDraft();const g={id:uid(),title:t,cat:$("gc").value,deadline:$("gd").value||"",ms:plan(t,$("gc").value),src:[]};DF={};S.goals.push(g);sub=g.id;save();render()}
+function addT(gid,mid){const i=$("nt"+mid);const v=i.value.trim();if(!v)return;S.goals.find(g=>g.id==gid).ms.find(m=>m.id==mid).tasks.push({id:uid(),t:v,min:15,desc:"",cond:"המשימה בוצעה",done:false,prio:2,post:0});save();render()}
+function delT(id){const r=findT(id);if(r){fclean(r.t);r.m.tasks=r.m.tasks.filter(t=>t.id!=id);save();render()}}
+function skipT(id,mode){const r=findT(id);if(mode==2&&r)r.t.post++;if(mode==1){S.avail=10}S.skip[id]=1;save();render()}
+function go(t){tab=t;sub=null;render()}
+function inbDel(id){S.inbox=S.inbox.filter(i=>i.id!=id);save();render()}
+function inbToTask(id){const i=S.inbox.find(x=>x.id==id);if(!i)return;let g=S.goals.find(x=>x.title=="משימות כלליות");if(!g){g={id:uid(),title:"משימות כלליות",cat:"אישי",deadline:"",ms:[{id:uid(),t:"שונות",tasks:[]}]};S.goals.push(g)}
+ g.ms[0].tasks.push({id:uid(),t:i.text,min:15,desc:"",cond:"המשימה בוצעה",done:false,prio:2,post:0});inbDel(id)}
+
+// overlays
+function show(html){ov=html;render()}
+function close_(){ov=null;clearInterval(timer);render()}
+function cap(){show(`<main><h1>רעיון מהיר</h1><textarea id="ct" rows="3" placeholder="מה עולה לכם בראש?" autofocus></textarea><div id="cr"></div><div class="row"><button class="p" onclick="capGo()">סיווג</button><button onclick="close_()">סגירה</button></div></main>`)}
+function capGo(){const v=$("ct").value.trim();if(!v)return;
+ const k=/ללמוד|רוצה ל|לשפר/.test(v)?"יעד":/לקנות|להתקשר|להכין|לשלוח|לשלם/.test(v)?"משימה":/רעיון/.test(v)?"רעיון":"לא ברור";
+ $("cr").innerHTML=`<div class="card">נראה כמו: <b>${k}</b> (זיהוי לפי מילות מפתח)<div class="row" style="margin-top:8px">${k=="יעד"?`<button class="p" onclick="S.goals.push({id:uid(),title:${JSON.stringify(v).replace(/"/g,"&quot;")},cat:'אישי',deadline:'',ms:plan(${JSON.stringify(v).replace(/"/g,"&quot;")},'אישי')});save();close_()">צרו יעד</button>`:""}<button class="p" onclick="S.inbox.push({id:uid(),text:${JSON.stringify(v).replace(/"/g,"&quot;")}});save();close_()">${k=="משימה"?"שמרו כמשימה בתיבת הקלט":"שמרו בתיבת הקלט"}</button></div></div>`}
+function blocked(){const n=nextAction();show(`<main><h1>בואו נתחיל קטן</h1>${n?`<div class="card">צעד ראשון של פחות מ־2 דקות: פתחו את החומר של “${esc(n.t.t)}” וכתבו שורה אחת על מה שצריך לעשות. זה הכול להיום.</div><div class="row"><button class="p" onclick="close_();focus('${n.t.id}')">התחלה במיקוד</button>`:`<div class="card">אין משימות פתוחות. כתבו משפט אחד על מה שאתם רוצים להשיג, ונבנה ממנו יעד.</div><div class="row"><button class="p" onclick="close_();go('goals');sub='new';render()">יעד חדש</button>`}<button onclick="close_()">סגירה</button></div></main>`)}
+function focus(id){const r=findT(id);if(!r)return;const st=Date.now();
+ show(`<main><div class="mut">${esc(r.g.title)}</div><h1>${esc(r.t.t)}</h1><p>${esc(r.t.desc)}</p><div class="card">הושלם כש: ${esc(r.t.cond)}${r.t.src?`<div class="mut">מקור: ${esc(r.t.src.name)}, ${esc(r.t.src.loc)}</div>`:""}</div>${attChip(r.t)}<div class="big" id="tm">00:00</div>
+ <div class="row"><button class="p" onclick="finish('${id}',${st})">סיימתי</button><button onclick="splitTask('${id}');close_()">פרקו לשלבים</button>${r.t.src&&r.t.src.sec?`<button onclick="cloze('${id}')">בדקו את עצמכם מהחומר</button>`:""}<button onclick="close_()">הפסקה</button></div></main>`);
+ clearInterval(timer);timer=setInterval(()=>{const s=Math.floor((Date.now()-st)/1e3),e=$("tm");if(e)e.textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")},1000)}
+function finish(id,st){const r=findT(id);const m=Math.max(1,Math.round((Date.now()-st)/6e4));r.t.done=true;logDone(r.t,r.g,m);save();clearInterval(timer);burst();
+ show(`<main><h1>כל הכבוד, בוצע</h1><p class="mut">לקח ${m} דק׳ (הערכה: ${r.t.min}). איך זה היה?</p><div class="row"><button onclick="close_()">קל מהצפוי</button><button onclick="close_()">כמו שציפיתי</button><button onclick="close_()">קשה מהצפוי</button></div></main>`)}
+function surprise_old(){const pool=ACT.filter(a=>S.fb[a.id]!=="not"&&!S.dc.includes(a.id));if(!pool.length)return show(`<main><h1>ראיתם הכול</h1><p>סיימתם את כל הפעילויות הזמינות. יתווספו עוד.</p><button onclick="close_()">סגירה</button></main>`);openAct(pool[Math.floor(Math.random()*pool.length)].id)}
+function openAct(id){const a=ACT.find(x=>x.id==id);if(a.lesson)return openLesson(id,0);
+ show(`<main><div class="row sp"><span class="tag">${esc(a.cat)}</span><span class="mut">${a.min} דק׳</span></div><h1>${esc(a.title)}</h1>${a.steps.map((s,i)=>`<div class="card">${esc(s)}</div>`).join("")}${a.pre?`<pre>${a.pre}</pre>`:""}
+ ${a.q?`<div class="card"><b>${esc(a.q.q)}</b><input id="aa"><div id="ar"></div><button class="p" onclick="chk('${id}')">בדיקה</button></div>`:""}
+ <div class="row"><button class="p" onclick="doneAct('${id}')">סיימתי</button><button onclick="close_()">סגירה</button></div></main>`)}
+function chk(id){const a=ACT.find(x=>x.id==id),v=$("aa").value.trim().toLowerCase();const ok=a.q.a.some(x=>x.toLowerCase()==v);$("ar").innerHTML=`<p style="color:${ok?"var(--ac)":"var(--wr)"}">${ok?"נכון":"עדיין לא"}. ${esc(a.q.ex)}</p>`}
+function doneAct(id){if(!S.dc.includes(id)){S.dc.push(id);S.log.push({d:today(),type:"disc",id})}save();
+ show(`<main><h1>איך היה?</h1><div class="mut" style="margin:6px 0">איך העדפתם ללמוד?</div><div class="row chips">${["תמונות","וידאו","דיאגרמות","טקסט","תרגול"].map(p=>`<button onclick="S.pref=S.pref||{};S.pref['${p}']=(S.pref['${p}']||0)+1;save();this.classList.add('on')">${p}</button>`).join("")}</div><div class="row" style="margin-top:10px">${[["love","אהבתי"],["ok","בסדר"],["not","לא בשבילי"]].map(([k,l])=>`<button onclick="S.fb['${id}']='${k}';save();close_()">${l}</button>`).join("")}</div></main>`)}
+
+function render(){const pt=window.__lt,chg=pt!==undefined&&pt!==tab;if(chg)SCR[pt]=window.scrollY;
+ $("nav").innerHTML=[["home",'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>',"בית"],["goals",'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>',"יעדים"],["cal",'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',"לוח"],["disc",'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 17l.8 2.2L22 20l-2.2.8L19 23l-.8-2.2L16 20l2.2-.8z"/></svg>',"גילוי"],["prog",'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',"התקדמות"]].map(([k,i,l])=>`<button class="${tab==k?"on":""}" aria-current="${tab==k?"page":"false"}" onkeydown="navKey(event,'${k}')" onclick="go('${k}')" aria-label="${l}"><b>${i}</b>${l}</button>`).join("");
+ $("app").className=tab=="cal"||tab=="home"?"wide":"";$("app").innerHTML=V[tab]();if(chg){scrollTo(0,sub?0:(SCR[tab]||0));slide(pt);if(tab=='home')countUp()}else if(MA)monthAnim();window.__lt=tab;
+ let o=document.getElementById("ovl");if(ov){if(!o){o=document.createElement("div");o.id="ovl";o.className="ov";document.body.appendChild(o)}o.innerHTML=ov}else if(o)o.remove();
+}
+render();
+</script>
+<script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
+</body>
+</html>
